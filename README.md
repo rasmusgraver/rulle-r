@@ -12,6 +12,7 @@ PWA for ett barn som øver på norsk rulle-R: 100 treningsdager, nøyaktig fem m
 npm install
 npm run dev     # http://localhost:5173/rulle-r/
 npm run build
+npm test        # logikk: dager, låseregel, belønning
 ```
 
 Deploy skjer automatisk til GitHub Pages fra `main`.
