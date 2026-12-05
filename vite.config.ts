@@ -10,8 +10,8 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["icons/apple-touch-icon.png"],
       manifest: {
-        name: "Rulle-R",
-        short_name: "Rulle-R",
+        name: "RulleR",
+        short_name: "RulleR",
         description: "100 dager med rulle-R-trening",
         lang: "nb",
         start_url: "/rulle-r/",

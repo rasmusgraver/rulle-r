@@ -144,11 +144,11 @@ export default function App() {
           <div className="ex-emoji" aria-hidden>
             🐙
           </div>
-          <h1>Legg Rulle-R på Hjem-skjermen</h1>
+          <h1>Legg RulleR på Hjem-skjermen</h1>
           <ol>
             <li>Trykk på <strong>Del</strong>-knappen nederst i Safari (firkanten med pil opp).</li>
             <li>Velg <strong>Legg til på Hjem-skjermen</strong>.</li>
-            <li>Åpne Rulle-R fra ikonet på Hjem-skjermen.</li>
+            <li>Åpne RulleR fra ikonet på Hjem-skjermen.</li>
           </ol>
           <p className="muted">
             Safari og appen på Hjem-skjermen lagrer fremgangen hver for seg. Trener du her først, mister du
@@ -169,7 +169,7 @@ export default function App() {
           </div>
           <h1>Veien er stengt</h1>
           <p>
-            Det har samlet seg {out} dager som ikke er trent. Rulle-R stopper når det blir mer enn tre.
+            Det har samlet seg {out} dager som ikke er trent. RulleR stopper når det blir mer enn tre.
           </p>
           <p className="muted">Fremgangen er lagret. Snakk med en voksen om hvordan dere vil fortsette.</p>
         </div>
@@ -296,7 +296,7 @@ export default function App() {
             onPointerDown={startPress}
             onPointerUp={endPress}
           >
-            Rulle-R
+            RulleR
           </span>
         </div>
         <div className="money-pill" aria-label={`Tjent ${money} kroner`}>

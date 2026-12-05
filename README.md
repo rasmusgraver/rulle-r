@@ -1,4 +1,4 @@
-# Rulle-R
+# RulleR
 
 PWA for ett barn som øver på norsk rulle-R: 100 treningsdager, nøyaktig fem minutter per økt, 5 kr per fullført dag.
 
