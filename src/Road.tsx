@@ -56,11 +56,11 @@ function rnd(seed: number): number {
 export function Road({
   days,
   onPick,
-  selectedAnimalEmoji,
+  selectedAnimalId,
 }: {
   days: DayInfo[];
   onPick: (day: number) => void;
-  selectedAnimalEmoji: string;
+  selectedAnimalId: string;
 }) {
   const { pathD, markers, decor } = useMemo(() => {
     const pts = buildPoints();
@@ -95,7 +95,10 @@ export function Road({
   useEffect(() => {
     const wrap = wrapRef.current;
     if (!wrap) return;
-    const target = markers.find((m) => m.status === "available") ?? markers[markers.length - 1];
+    const target =
+      markers.find((m) => m.status === "available") ??
+      [...markers].reverse().find((m) => m.status === "completed") ??
+      markers[0];
     if (!target) return;
     wrap.scrollTop = Math.max(0, target.y - wrap.clientHeight / 2);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -116,6 +119,9 @@ export function Road({
             <stop offset="0%" stopColor="#cdeafd" />
             <stop offset="100%" stopColor="#eaf7e3" />
           </linearGradient>
+          <clipPath id="animalClip">
+            <circle cx="0" cy="0" r="27" />
+          </clipPath>
           <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
             <feGaussianBlur stdDeviation="6" result="b" />
             <feMerge>
@@ -179,14 +185,22 @@ export function Road({
         />
 
         {activeMarker && (
-          <text
-            x={Math.min(W - 40, Math.max(40, activeMarker.x))}
-            y={activeMarker.y - 34}
-            textAnchor="middle"
-            fontSize="26"
+          <g
+            transform={`translate(${Math.min(W - 36, Math.max(36, activeMarker.x))} ${
+              activeMarker.y - 54
+            })`}
           >
-            {selectedAnimalEmoji}
-          </text>
+            <circle r="30" fill="#ffffff" stroke="#f7a83b" strokeWidth="3" />
+            <image
+              href={`${import.meta.env.BASE_URL}animals/${selectedAnimalId}.webp`}
+              x="-27"
+              y="-27"
+              width="54"
+              height="54"
+              preserveAspectRatio="xMidYMid slice"
+              clipPath="url(#animalClip)"
+            />
+          </g>
         )}
 
         {markers.map((m) => {

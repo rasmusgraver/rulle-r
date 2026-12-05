@@ -304,7 +304,7 @@ export default function App() {
         </div>
       </header>
 
-      <Road days={days} onPick={startDay} selectedAnimalEmoji={animal.emoji} />
+      <Road days={days} onPick={startDay} selectedAnimalId={animal.id} />
 
       <div className="fab-row">
         <button className="jump" onClick={jumpToMe}>
@@ -316,11 +316,15 @@ export default function App() {
       </div>
 
       {toast && <div className="toast">{toast}</div>}
-      {nextDay !== null && (
+      {nextDay !== null ? (
         <div className="hint">
           <button className="primary wide" onClick={() => startDay(nextDay)}>
             Start dag {nextDay} · 5 min
           </button>
+        </div>
+      ) : (
+        <div className="hint">
+          <div className="done-today">Ferdig for i dag! Kom tilbake i morgen 🌙</div>
         </div>
       )}
     </div>

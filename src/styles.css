@@ -623,3 +623,15 @@ h2 {
 .animal-preview .animal-img {
   border-radius: 24px;
 }
+
+.done-today {
+  background: #ffffff;
+  border: 3px solid var(--green);
+  border-radius: 18px;
+  padding: 14px 18px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--green-dark);
+  box-shadow: var(--shadow);
+}
