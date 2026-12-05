@@ -542,7 +542,7 @@ h2 {
   box-shadow: 0 0 0 4px rgba(101, 182, 74, 0.18);
 }
 
-.animal.locked {
+.animal.is-locked {
   background: #f1eee6;
   color: #9a958a;
   border-color: #e2ddd0;

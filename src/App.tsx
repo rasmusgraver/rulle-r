@@ -257,7 +257,7 @@ export default function App() {
                     ? a.id === state.selectedAnimal
                       ? "animal on"
                       : "animal"
-                    : "animal locked"
+                    : "animal is-locked"
                 }
                 disabled={!unlocked}
                 onClick={() => unlocked && persist({ ...state, selectedAnimal: a.id })}
