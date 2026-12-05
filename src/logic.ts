@@ -1,0 +1,78 @@
+export const TOTAL_DAYS = 100;
+export const NOK_PER_DAY = 5;
+export const MAX_AVAILABLE = 3;
+
+/** Lokal kalenderdato som YYYY-MM-DD (norsk tid = enhetens tidssone). */
+export function todayISO(now = new Date()): string {
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function toUTC(iso: string): number {
+  const [y, m, d] = iso.split("-").map(Number);
+  return Date.UTC(y, m - 1, d);
+}
+
+function fromUTC(ms: number): string {
+  const dt = new Date(ms);
+  return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}-${String(
+    dt.getUTCDate(),
+  ).padStart(2, "0")}`;
+}
+
+export function addDays(iso: string, n: number): string {
+  return fromUTC(toUTC(iso) + n * 86_400_000);
+}
+
+/** Antall kalenderdager fra a til b (b - a). */
+export function diffDays(a: string, b: string): number {
+  return Math.round((toUTC(b) - toUTC(a)) / 86_400_000);
+}
+
+export function dateForDay(installDate: string, day: number): string {
+  return addDays(installDate, day - 1);
+}
+
+export type DayStatus = "completed" | "available" | "locked";
+export type DayInfo = { day: number; date: string; status: DayStatus };
+
+export function computeDays(
+  installDate: string,
+  today: string,
+  completed: Record<number, string>,
+): DayInfo[] {
+  const days: DayInfo[] = [];
+  for (let day = 1; day <= TOTAL_DAYS; day++) {
+    const date = dateForDay(installDate, day);
+    let status: DayStatus;
+    if (completed[day]) status = "completed";
+    else if (date <= today) status = "available";
+    else status = "locked";
+    days.push({ day, date, status });
+  }
+  return days;
+}
+
+export function outstandingDays(days: DayInfo[]): DayInfo[] {
+  return days.filter((d) => d.status === "available");
+}
+
+/** Spec: mer enn tre utestående dager => appen låses. */
+export function isProgramLocked(days: DayInfo[]): boolean {
+  return outstandingDays(days).length > MAX_AVAILABLE;
+}
+
+export function moneyFor(completed: Record<number, string>): number {
+  return Object.keys(completed).length * NOK_PER_DAY;
+}
+
+export function completedCount(completed: Record<number, string>): number {
+  return Object.keys(completed).length;
+}
+
+export function isAnimalUnlocked(unlockAt: number | undefined, completedTotal: number): boolean {
+  if (!unlockAt) return true;
+  return completedTotal >= unlockAt;
+}

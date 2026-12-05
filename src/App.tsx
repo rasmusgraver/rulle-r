@@ -1,0 +1,304 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import "./styles.css";
+import { ANIMALS } from "./content";
+import { loadState, resetState, saveState, type AppState } from "./db";
+import {
+  computeDays,
+  isAnimalUnlocked,
+  isProgramLocked,
+  moneyFor,
+  NOK_PER_DAY,
+  outstandingDays,
+  todayISO,
+} from "./logic";
+import { Road } from "./Road";
+import { Session } from "./Session";
+
+type Screen = "home" | "animals" | "session" | "done" | "locked";
+
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+const isStandalone =
+  window.matchMedia("(display-mode: standalone)").matches ||
+  (navigator as unknown as { standalone?: boolean }).standalone === true;
+
+export default function App() {
+  const [state, setState] = useState<AppState | null>(null);
+  const [screen, setScreen] = useState<Screen>("home");
+  const [doneDay, setDoneDay] = useState<number | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
+  const stateRef = useRef<AppState | null>(null);
+  const pressTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    loadState().then((s) => {
+      const updated = { ...s, lastSeen: todayISO() };
+      stateRef.current = updated;
+      setState(updated);
+      void saveState(updated);
+    });
+  }, []);
+
+  const persist = useCallback((next: AppState) => {
+    stateRef.current = next;
+    setState(next);
+    void saveState(next);
+  }, []);
+
+  const today = todayISO();
+  const days = useMemo(
+    () => (state ? computeDays(state.installDate, today, state.completed) : []),
+    [state, today],
+  );
+  const locked = state ? isProgramLocked(days) : false;
+  const money = state ? moneyFor(state.completed) : 0;
+  const doneCount = state ? Object.keys(state.completed).length : 0;
+  const animal = state ? ANIMALS.find((a) => a.id === state.selectedAnimal) ?? ANIMALS[1] : ANIMALS[1];
+  const nextDay = outstandingDays(days)[0]?.day ?? null;
+
+  const startDay = (day: number) => {
+    const s = stateRef.current;
+    if (!s) return;
+    persist({
+      ...s,
+      session: s.session?.day === day ? s.session : { day, activeMs: 0, attempts: 0, startedAt: new Date().toISOString() },
+    });
+    setScreen("session");
+  };
+
+  const onProgress = (ms: number, attempts: number) => {
+    const s = stateRef.current;
+    if (!s?.session) return;
+    persist({ ...s, session: { ...s.session, activeMs: ms, attempts } });
+  };
+
+  const onComplete = () => {
+    const s = stateRef.current;
+    if (!s?.session) return;
+    const day = s.session.day;
+    if (s.completed[day]) return;
+    const next: AppState = {
+      ...s,
+      completed: { ...s.completed, [day]: new Date().toISOString() },
+      session: null,
+    };
+    persist(next);
+    setDoneDay(day);
+    setScreen("done");
+  };
+
+  const jumpToMe = () => {
+    const el = document.querySelector<SVGGElement>(".day-marker.available");
+    el?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  const startPress = () => {
+    pressTimer.current = window.setTimeout(() => {
+      if (window.confirm("Nullstille hele fremgangen? Dette kan ikke angres.")) {
+        resetState().then((fresh) => {
+          persist(fresh);
+          setScreen("home");
+          setToast("Nullstilt");
+        });
+      }
+    }, 2500);
+  };
+  const endPress = () => {
+    if (pressTimer.current) window.clearTimeout(pressTimer.current);
+    pressTimer.current = null;
+  };
+
+  useEffect(() => {
+    if (!toast) return;
+    const id = window.setTimeout(() => setToast(null), 2000);
+    return () => window.clearTimeout(id);
+  }, [toast]);
+
+  if (!state) return <div className="loading">Laster …</div>;
+
+  if (isIOS && !isStandalone) {
+    return (
+      <div className="install">
+        <div className="install-card">
+          <div className="ex-emoji" aria-hidden>
+            🐙
+          </div>
+          <h1>Legg Rulle-R på Hjem-skjermen</h1>
+          <ol>
+            <li>Trykk på <strong>Del</strong>-knappen nederst i Safari (firkanten med pil opp).</li>
+            <li>Velg <strong>Legg til på Hjem-skjermen</strong>.</li>
+            <li>Åpne Rulle-R fra ikonet på Hjem-skjermen.</li>
+          </ol>
+          <p className="muted">
+            Safari og appen på Hjem-skjermen lagrer fremgangen hver for seg. Trener du her først, mister du
+            fremgangen når du installerer.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (locked && screen !== "done") {
+    const out = outstandingDays(days).length;
+    return (
+      <div className="locked">
+        <div className="locked-card">
+          <div className="ex-emoji" aria-hidden>
+            🔒
+          </div>
+          <h1>Veien er stengt</h1>
+          <p>
+            Det har samlet seg {out} dager som ikke er trent. Rulle-R stopper når det blir mer enn tre.
+          </p>
+          <p className="muted">Fremgangen er lagret. Snakk med en voksen om hvordan dere vil fortsette.</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (screen === "session" && state.session) {
+    return (
+      <Session
+        day={state.session.day}
+        initialMs={state.session.activeMs}
+        initialAttempts={state.session.attempts}
+        onProgress={onProgress}
+        onComplete={onComplete}
+        onExit={() => {
+          setScreen("home");
+          setToast("Økta er lagret — fortsett når du vil");
+        }}
+      />
+    );
+  }
+
+  if (screen === "done" && doneDay !== null) {
+    return (
+      <div className="done">
+        <div className="done-card">
+          <div className="done-emoji" aria-hidden>
+            🎉
+          </div>
+          <h1>Flott jobba!</h1>
+          <p className="big">Du har fullført dag {doneDay}!</p>
+          <div className="money-card">
+            <div className="money-big">+{NOK_PER_DAY} kr</div>
+            <div>Du har tjent {money} kr totalt</div>
+          </div>
+          <div className="done-animal" aria-hidden>
+            {animal.emoji}
+          </div>
+          <button className="primary" onClick={() => setScreen("home")}>
+            Videre →
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (screen === "animals") {
+    return (
+      <div className="animals">
+        <header className="animals-head">
+          <button className="icon-btn" onClick={() => setScreen("home")} aria-label="Tilbake">
+            ←
+          </button>
+          <h1>Velg din følgevenn</h1>
+        </header>
+
+        <div className="animal-preview" aria-hidden>
+          {animal.emoji}
+        </div>
+
+        <h2 className="group-title">Vanlige dyr</h2>
+        <div className="animal-grid">
+          {ANIMALS.filter((a) => !a.special).map((a) => (
+            <button
+              key={a.id}
+              className={a.id === state.selectedAnimal ? "animal on" : "animal"}
+              onClick={() => persist({ ...state, selectedAnimal: a.id })}
+            >
+              <span className="animal-emoji" aria-hidden>
+                {a.emoji}
+              </span>
+              <span className="animal-name">{a.name}</span>
+            </button>
+          ))}
+        </div>
+
+        <h2 className="group-title">Spesialdyr</h2>
+        <div className="animal-grid">
+          {ANIMALS.filter((a) => a.special).map((a) => {
+            const unlocked = isAnimalUnlocked(a.special, doneCount);
+            return (
+              <button
+                key={a.id}
+                className={
+                  unlocked
+                    ? a.id === state.selectedAnimal
+                      ? "animal on"
+                      : "animal"
+                    : "animal locked"
+                }
+                disabled={!unlocked}
+                onClick={() => unlocked && persist({ ...state, selectedAnimal: a.id })}
+              >
+                <span className="animal-emoji" aria-hidden>
+                  {unlocked ? a.emoji : "🔒"}
+                </span>
+                <span className="animal-name">{unlocked ? a.name : `${a.special} dager`}</span>
+              </button>
+            );
+          })}
+        </div>
+        <p className="muted center">Lås opp flere dyr ved å fullføre milepæler!</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="home">
+      <header className="home-head">
+        <div
+          className="brand"
+          onPointerDown={startPress}
+          onPointerUp={endPress}
+          onPointerLeave={endPress}
+        >
+          <span className="brand-emoji" aria-hidden>
+            {animal.emoji}
+          </span>
+          <span
+            className="brand-title"
+            onPointerDown={startPress}
+            onPointerUp={endPress}
+          >
+            Rulle-R
+          </span>
+        </div>
+        <div className="money-pill" aria-label={`Tjent ${money} kroner`}>
+          <span aria-hidden>🪙</span> {money} kr
+        </div>
+      </header>
+
+      <Road days={days} onPick={startDay} selectedAnimalEmoji={animal.emoji} />
+
+      <div className="fab-row">
+        <button className="jump" onClick={jumpToMe}>
+          Til meg
+        </button>
+        <button className="fab" onClick={() => setScreen("animals")} aria-label="Velg følgevenn">
+          🐾
+        </button>
+      </div>
+
+      {toast && <div className="toast">{toast}</div>}
+      {nextDay !== null && (
+        <div className="hint">
+          <button className="primary wide" onClick={() => startDay(nextDay)}>
+            Start dag {nextDay} · 5 min
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
