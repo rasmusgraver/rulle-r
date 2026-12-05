@@ -607,3 +607,19 @@ h2 {
 .road-spacer {
   height: 200px;
 }
+
+.animal-img {
+  display: block;
+  border-radius: 14px;
+  object-fit: cover;
+  background: #fff7e6;
+}
+
+.brand-emoji .animal-img {
+  border-radius: 50%;
+}
+
+.done-animal .animal-img,
+.animal-preview .animal-img {
+  border-radius: 24px;
+}

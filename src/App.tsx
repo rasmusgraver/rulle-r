@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./styles.css";
-import { ANIMALS } from "./content";
+import { ANIMALS, type Animal } from "./content";
 import { loadState, resetState, saveState, type AppState } from "./db";
 import {
   computeDays,
@@ -15,6 +15,28 @@ import { Road } from "./Road";
 import { Session } from "./Session";
 
 type Screen = "home" | "animals" | "session" | "done" | "locked";
+
+function AnimalPic({ a, size }: { a: Animal; size: number }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) {
+    return (
+      <span className="animal-emoji" style={{ fontSize: size * 0.72 }} aria-hidden>
+        {a.emoji}
+      </span>
+    );
+  }
+  return (
+    <img
+      className="animal-img"
+      src={`${import.meta.env.BASE_URL}animals/${a.id}.webp`}
+      alt=""
+      width={size}
+      height={size}
+      loading="lazy"
+      onError={() => setFailed(true)}
+    />
+  );
+}
 
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
 const isStandalone =
@@ -185,7 +207,7 @@ export default function App() {
             <div>Du har tjent {money} kr totalt</div>
           </div>
           <div className="done-animal" aria-hidden>
-            {animal.emoji}
+            <AnimalPic a={animal} size={96} />
           </div>
           <button className="primary" onClick={() => setScreen("home")}>
             Videre →
@@ -206,7 +228,7 @@ export default function App() {
         </header>
 
         <div className="animal-preview" aria-hidden>
-          {animal.emoji}
+          <AnimalPic a={animal} size={150} />
         </div>
 
         <h2 className="group-title">Vanlige dyr</h2>
@@ -217,9 +239,7 @@ export default function App() {
               className={a.id === state.selectedAnimal ? "animal on" : "animal"}
               onClick={() => persist({ ...state, selectedAnimal: a.id })}
             >
-              <span className="animal-emoji" aria-hidden>
-                {a.emoji}
-              </span>
+              <AnimalPic a={a} size={64} />
               <span className="animal-name">{a.name}</span>
             </button>
           ))}
@@ -242,9 +262,13 @@ export default function App() {
                 disabled={!unlocked}
                 onClick={() => unlocked && persist({ ...state, selectedAnimal: a.id })}
               >
-                <span className="animal-emoji" aria-hidden>
-                  {unlocked ? a.emoji : "🔒"}
-                </span>
+                {unlocked ? (
+                  <AnimalPic a={a} size={64} />
+                ) : (
+                  <span className="animal-emoji" aria-hidden>
+                    🔒
+                  </span>
+                )}
                 <span className="animal-name">{unlocked ? a.name : `${a.special} dager`}</span>
               </button>
             );
@@ -265,7 +289,7 @@ export default function App() {
           onPointerLeave={endPress}
         >
           <span className="brand-emoji" aria-hidden>
-            {animal.emoji}
+            <AnimalPic a={animal} size={40} />
           </span>
           <span
             className="brand-title"
