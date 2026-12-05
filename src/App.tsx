@@ -148,14 +148,14 @@ export default function App() {
             width={112}
             height={112}
           />
-          <h1>Legg RulleR på Hjem-skjermen</h1>
+          <h1>Legg RulleR på Hjem‑skjermen</h1>
           <ol>
             <li>Trykk på <strong>Del</strong>-knappen nederst i Safari (firkanten med pil opp).</li>
-            <li>Velg <strong>Legg til på Hjem-skjermen</strong>.</li>
-            <li>Åpne RulleR fra ikonet på Hjem-skjermen.</li>
+            <li>Velg <strong>Legg til på Hjem‑skjermen</strong>.</li>
+            <li>Åpne RulleR fra ikonet på Hjem‑skjermen.</li>
           </ol>
           <p className="muted">
-            Safari og appen på Hjem-skjermen lagrer fremgangen hver for seg. Trener du her først, mister du
+            Safari og appen på Hjem‑skjermen lagrer fremgangen hver for seg. Trener du her først, mister du
             fremgangen når du installerer.
           </p>
         </div>
