@@ -635,3 +635,8 @@ h2 {
   color: var(--green-dark);
   box-shadow: var(--shadow);
 }
+
+.install-animal {
+  border-radius: 26px;
+  align-self: center;
+}

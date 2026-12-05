@@ -141,9 +141,13 @@ export default function App() {
     return (
       <div className="install">
         <div className="install-card">
-          <div className="ex-emoji" aria-hidden>
-            🐙
-          </div>
+          <img
+            className="install-animal"
+            src={`${import.meta.env.BASE_URL}animals/puddel.webp`}
+            alt=""
+            width={112}
+            height={112}
+          />
           <h1>Legg RulleR på Hjem-skjermen</h1>
           <ol>
             <li>Trykk på <strong>Del</strong>-knappen nederst i Safari (firkanten med pil opp).</li>
