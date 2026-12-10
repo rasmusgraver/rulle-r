@@ -55,8 +55,36 @@ export async function saveState(state: AppState): Promise<void> {
   await db.state.put(state);
 }
 
+const delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+export async function loadStateSafe(): Promise<AppState | null> {
+  try {
+    return await loadState();
+  } catch {
+    await delay(250);
+    try {
+      return await loadState();
+    } catch {
+      return null;
+    }
+  }
+}
+
+export async function saveStateSafe(state: AppState): Promise<void> {
+  try {
+    await saveState(state);
+  } catch {
+    await delay(250);
+    try {
+      await saveState(state);
+    } catch {
+      console.error("RulleR: klarte ikke lagre fremgangen i IndexedDB");
+    }
+  }
+}
+
 export async function resetState(): Promise<AppState> {
   const created = freshState();
-  await db.state.put(created);
+  await saveStateSafe(created);
   return created;
 }

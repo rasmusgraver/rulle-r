@@ -208,14 +208,26 @@ export function Road({
           const isCompleted = m.status === "completed";
           const fill = isCompleted ? "#65b64a" : isAvailable ? "#ffd36a" : "#d8d8d8";
           const stroke = isCompleted ? "#4e9638" : isAvailable ? "#f7a83b" : "#bfbfbf";
+          const label = isCompleted ? `Dag ${m.day}, fullført` : `Dag ${m.day}`;
           return (
             <g
               key={m.day}
               transform={`translate(${m.x} ${m.y})`}
               className={isAvailable ? "day-marker available" : "day-marker"}
               onClick={isAvailable ? () => onPick(m.day) : undefined}
+              onKeyDown={
+                isAvailable
+                  ? (e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        onPick(m.day);
+                      }
+                    }
+                  : undefined
+              }
+              tabIndex={isAvailable ? 0 : undefined}
               role={isAvailable ? "button" : undefined}
-              aria-label={`Dag ${m.day}`}
+              aria-label={label}
               filter={isAvailable ? "url(#glow)" : undefined}
             >
               {isAvailable && (

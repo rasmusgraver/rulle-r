@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./styles.css";
 import { ANIMALS, type Animal } from "./content";
-import { loadState, resetState, saveState, type AppState } from "./db";
+import { loadStateSafe, resetState, saveStateSafe, type AppState } from "./db";
 import {
+  completedCount,
   computeDays,
   isAnimalUnlocked,
   isProgramLocked,
@@ -45,6 +46,7 @@ const isStandalone =
 
 export default function App() {
   const [state, setState] = useState<AppState | null>(null);
+  const [loadError, setLoadError] = useState(false);
   const [screen, setScreen] = useState<Screen>("home");
   const [doneDay, setDoneDay] = useState<number | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -52,18 +54,27 @@ export default function App() {
   const pressTimer = useRef<number | null>(null);
 
   useEffect(() => {
-    loadState().then((s) => {
+    let cancelled = false;
+    loadStateSafe().then((s) => {
+      if (cancelled) return;
+      if (!s) {
+        setLoadError(true);
+        return;
+      }
       const updated = { ...s, lastSeen: todayISO() };
       stateRef.current = updated;
       setState(updated);
-      void saveState(updated);
+      void saveStateSafe(updated);
     });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const persist = useCallback((next: AppState) => {
     stateRef.current = next;
     setState(next);
-    void saveState(next);
+    void saveStateSafe(next);
   }, []);
 
   const today = todayISO();
@@ -73,7 +84,7 @@ export default function App() {
   );
   const locked = state ? isProgramLocked(days) : false;
   const money = state ? moneyFor(state.completed) : 0;
-  const doneCount = state ? Object.keys(state.completed).length : 0;
+  const doneCount = state ? completedCount(state.completed) : 0;
   const animal = state ? ANIMALS.find((a) => a.id === state.selectedAnimal) ?? ANIMALS[1] : ANIMALS[1];
   const nextDay = outstandingDays(days)[0]?.day ?? null;
 
@@ -134,6 +145,22 @@ export default function App() {
     const id = window.setTimeout(() => setToast(null), 2000);
     return () => window.clearTimeout(id);
   }, [toast]);
+
+  if (!state && loadError) {
+    return (
+      <div className="loading">
+        <div className="install-card">
+          <h1>Kunne ikke åpne lagringen</h1>
+          <p className="muted">
+            RulleR fant ikke fremgangen sin på denne enheten. Start appen på nytt og prøv igjen.
+          </p>
+          <button className="primary" onClick={() => window.location.reload()}>
+            Prøv igjen
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   if (!state) return <div className="loading">Laster …</div>;
 
@@ -295,13 +322,7 @@ export default function App() {
           <span className="brand-emoji" aria-hidden>
             <AnimalPic a={animal} size={40} />
           </span>
-          <span
-            className="brand-title"
-            onPointerDown={startPress}
-            onPointerUp={endPress}
-          >
-            RulleR
-          </span>
+          <span className="brand-title">RulleR</span>
         </div>
         <div className="money-pill" aria-label={`Tjent ${money} kroner`}>
           <span aria-hidden>🪙</span> {money} kr
@@ -319,7 +340,11 @@ export default function App() {
         </button>
       </div>
 
-      {toast && <div className="toast">{toast}</div>}
+      {toast && (
+        <div className="toast" role="status">
+          {toast}
+        </div>
+      )}
       {nextDay !== null ? (
         <div className="hint">
           <button className="primary wide" onClick={() => startDay(nextDay)}>

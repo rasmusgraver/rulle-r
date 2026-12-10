@@ -640,3 +640,46 @@ h2 {
   border-radius: 26px;
   align-self: center;
 }
+
+/* ---------- Tilgjengelighet ---------- */
+
+button {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.day-marker.available:focus {
+  outline: none;
+}
+
+.day-marker.available:focus-visible circle:last-of-type {
+  stroke: var(--pink);
+  stroke-width: 6;
+}
+
+.home,
+.session,
+.animals,
+.done,
+.install,
+.locked {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse,
+  .done-emoji,
+  .toast {
+    animation: none;
+  }
+
+  .primary,
+  .star-btn {
+    transition: none;
+  }
+}

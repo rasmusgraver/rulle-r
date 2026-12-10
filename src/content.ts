@@ -274,6 +274,29 @@ export const BLOCK3 = EXERCISES.filter((e) => e.block === 3);
 export const TOTAL_SECONDS = 300;
 export const ATTEMPT_GOAL = 50;
 
+export type CurrentExercise = {
+  ex: Exercise;
+  index: number;
+  block: 1 | 2 | 3;
+  total: number;
+};
+
+export const BLOCK1_END_MS = BLOCK1.length * 15_000;
+export const BLOCK2_END_MS = BLOCK1_END_MS + BLOCK2.length * 15_000;
+
+export function currentExercise(ms: number): CurrentExercise {
+  if (ms < BLOCK1_END_MS) {
+    const i = Math.min(BLOCK1.length - 1, Math.floor(ms / 15_000));
+    return { ex: BLOCK1[i], index: i, block: 1, total: BLOCK1.length };
+  }
+  if (ms < BLOCK2_END_MS) {
+    const i = Math.min(BLOCK2.length - 1, Math.floor((ms - BLOCK1_END_MS) / 15_000));
+    return { ex: BLOCK2[i], index: i, block: 2, total: BLOCK2.length };
+  }
+  const i = Math.min(BLOCK3.length - 1, Math.floor((ms - BLOCK2_END_MS) / 10_000));
+  return { ex: BLOCK3[i], index: i, block: 3, total: BLOCK3.length };
+}
+
 export function levelForDay(day: number): Level {
   if (day <= 30) return 1;
   if (day <= 70) return 2;

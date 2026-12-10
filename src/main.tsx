@@ -11,6 +11,14 @@ if ("serviceWorker" in navigator) {
     reloading = true;
     window.location.reload();
   });
+
+  navigator.serviceWorker.ready
+    .then((reg) => {
+      window.setInterval(() => {
+        void reg.update().catch(() => {});
+      }, 3_600_000);
+    })
+    .catch(() => {});
 }
 
 createRoot(document.getElementById("root")!).render(

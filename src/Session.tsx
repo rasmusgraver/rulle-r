@@ -1,32 +1,14 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   BLOCK1,
   BLOCK2,
-  BLOCK3,
   TOTAL_SECONDS,
+  currentExercise,
   levelForDay,
   wordsForDay,
-  type Exercise,
 } from "./content";
 
-const B1_END = 120_000;
-const B2_END = 180_000;
 const TOTAL_MS = TOTAL_SECONDS * 1000;
-
-type Current = { ex: Exercise; index: number; block: 1 | 2 | 3; total: number };
-
-function currentExercise(ms: number): Current {
-  if (ms < B1_END) {
-    const i = Math.min(BLOCK1.length - 1, Math.floor(ms / 15_000));
-    return { ex: BLOCK1[i], index: i, block: 1, total: BLOCK1.length };
-  }
-  if (ms < B2_END) {
-    const i = Math.min(BLOCK2.length - 1, Math.floor((ms - B1_END) / 15_000));
-    return { ex: BLOCK2[i], index: i, block: 2, total: BLOCK2.length };
-  }
-  const i = Math.min(BLOCK3.length - 1, Math.floor((ms - B2_END) / 10_000));
-  return { ex: BLOCK3[i], index: i, block: 3, total: BLOCK3.length };
-}
 
 function fmt(ms: number): string {
   const left = Math.max(0, Math.ceil((TOTAL_MS - ms) / 1000));
@@ -70,14 +52,26 @@ export function Session({
   );
   const wordIndex = cur.block === 3 ? Math.floor(ms / 3000) % Math.max(1, words.length) : 0;
 
+  const commitNow = () => {
+    if (runningSince.current !== null) {
+      msRef.current += performance.now() - runningSince.current;
+      runningSince.current = null;
+    }
+  };
+
+  const playClip = useCallback((clip: string) => {
+    lastAudio.current = clip;
+    audioRef.current?.pause();
+    const a = new Audio(`${import.meta.env.BASE_URL}audio/${clip}.m4a`);
+    audioRef.current = a;
+    void a.play().then(
+      () => setPlaying(true),
+      () => setPlaying(false),
+    );
+  }, []);
+
   // Klokke: teller bare aktiv tid mens appen er synlig.
   useEffect(() => {
-    const commit = () => {
-      if (runningSince.current !== null) {
-        msRef.current += performance.now() - runningSince.current;
-        runningSince.current = null;
-      }
-    };
     const resume = () => {
       if (runningSince.current === null && !finished.current) {
         runningSince.current = performance.now();
@@ -91,7 +85,7 @@ export function Session({
         setPaused(false);
         resume();
       } else {
-        commit();
+        commitNow();
         setPaused(true);
         setMs(msRef.current);
         onProgress(msRef.current, attemptsRef.current);
@@ -124,7 +118,7 @@ export function Session({
       document.removeEventListener("visibilitychange", onVis);
       window.clearInterval(id);
       window.clearInterval(persist);
-      commit();
+      commitNow();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -133,16 +127,8 @@ export function Session({
   useEffect(() => {
     const clip = cur.ex.audio;
     if (!clip || clip === lastAudio.current) return;
-    lastAudio.current = clip;
-    const src = `${import.meta.env.BASE_URL}audio/${clip}.m4a`;
-    if (!audioRef.current) audioRef.current = new Audio();
-    const a = audioRef.current;
-    a.src = src;
-    a.play().then(
-      () => setPlaying(true),
-      () => setPlaying(false),
-    );
-  }, [cur.ex.audio]);
+    playClip(clip);
+  }, [cur.ex.audio, playClip]);
 
   const addAttempt = () => {
     const next = attemptsRef.current + 1;
@@ -151,12 +137,29 @@ export function Session({
     if (navigator.vibrate) navigator.vibrate(10);
   };
 
-  const done = Math.min(24, (cur.block - 1) * 8 + cur.index + 1);
+  const saveProgress = () => {
+    commitNow();
+    onProgress(msRef.current, attemptsRef.current);
+  };
+
+  const done =
+    cur.block === 1
+      ? cur.index + 1
+      : cur.block === 2
+        ? BLOCK1.length + cur.index + 1
+        : BLOCK1.length + BLOCK2.length + cur.index + 1;
 
   return (
     <div className="session">
       <div className="session-top">
-        <button className="icon-btn" onClick={onExit} aria-label="Tilbake">
+        <button
+          className="icon-btn"
+          onClick={() => {
+            saveProgress();
+            onExit();
+          }}
+          aria-label="Tilbake"
+        >
           ←
         </button>
         <div className="timer" aria-live="off">
@@ -194,20 +197,7 @@ export function Session({
         )}
 
         {cur.ex.audio && (
-          <button
-            className="model-btn"
-            onClick={() => {
-              lastAudio.current = null;
-              const clip = cur.ex.audio!;
-              const a = audioRef.current ?? new Audio();
-              audioRef.current = a;
-              a.src = `${import.meta.env.BASE_URL}audio/${clip}.m4a`;
-              a.play().then(
-                () => setPlaying(true),
-                () => setPlaying(false),
-              );
-            }}
-          >
+          <button className="model-btn" onClick={() => playClip(cur.ex.audio!)}>
             {playing ? "🔊 Hør igjen" : "🔊 Hør modellen"}
           </button>
         )}
