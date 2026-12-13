@@ -5,6 +5,7 @@ const W = 390;
 const ZONES = 10;
 const ZONE_H = 320;
 const H = ZONES * ZONE_H;
+const TOP_Y = 126;
 
 type Pt = { x: number; y: number };
 
@@ -13,7 +14,7 @@ function buildPoints(): Pt[] {
   const N = 300;
   for (let i = 0; i <= N; i++) {
     const t = i / N;
-    const y = H - 34 - t * (H - 68);
+    const y = H - 34 - t * (H - 34 - TOP_Y);
     const x = W / 2 + Math.sin(t * Math.PI * 2 * 5.5) * (W * 0.27);
     pts.push({ x, y });
   }
@@ -77,9 +78,12 @@ export function Road({
 
     const decor: { x: number; y: number; kind: number; s: number }[] = [];
     for (let i = 0; i < 90; i++) {
+      const y = 20 + rnd(i * 7.7) * (H - 40);
+      // Hold toppen fri slik at premien på dag 100 ikke drukner i skog.
+      if (y < TOP_Y + 40) continue;
       decor.push({
         x: 20 + rnd(i * 3.1) * (W - 40),
-        y: 20 + rnd(i * 7.7) * (H - 40),
+        y,
         kind: Math.floor(rnd(i * 5.3) * 3),
         s: 0.7 + rnd(i * 9.1) * 0.7,
       });
@@ -89,6 +93,7 @@ export function Road({
   }, [days]);
 
   const activeMarker = markers.find((m) => m.status === "available");
+  const goal = markers[markers.length - 1];
   const wrapRef = useRef<HTMLDivElement | null>(null);
 
   // Start visningen der hun er: aktiv dag midt på skjermen.
@@ -200,6 +205,38 @@ export function Road({
               preserveAspectRatio="xMidYMid slice"
               clipPath="url(#animalClip)"
             />
+          </g>
+        )}
+
+        {goal && (
+          <g className="goal">
+            <circle
+              cx={goal.x}
+              cy={goal.y}
+              r="23"
+              fill="#fffbe8"
+              stroke="#f7a83b"
+              strokeWidth="3"
+              strokeDasharray="5 5"
+              opacity="0.95"
+            />
+            <g transform={`translate(${goal.x} ${goal.y - 34})`}>
+              <rect x="-14" y="-20" width="28" height="4" rx="2" fill="#ffcf4d" stroke="#c98a1b" strokeWidth="1.5" />
+              <path
+                d="M-13 -16 L13 -16 L11 -7 Q11 2 0 2 Q-11 2 -11 -7 Z"
+                fill="#ffcf4d"
+                stroke="#c98a1b"
+                strokeWidth="2"
+              />
+              <path d="M-13 -13 a7 7 0 0 0 0 11" fill="none" stroke="#c98a1b" strokeWidth="2.5" />
+              <path d="M13 -13 a7 7 0 0 1 0 11" fill="none" stroke="#c98a1b" strokeWidth="2.5" />
+              <rect x="-3" y="2" width="6" height="7" fill="#e0a52a" />
+              <rect x="-9" y="9" width="18" height="4" rx="2" fill="#c98a1b" />
+              <path
+                d="M0 -11 l2.3 4.6 5.1 0.7 -3.7 3.6 0.9 5.1 -4.6 -2.4 -4.6 2.4 0.9 -5.1 -3.7 -3.6 5.1 -0.7 z"
+                fill="#fff8dc"
+              />
+            </g>
           </g>
         )}
 
