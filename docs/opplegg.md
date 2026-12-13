@@ -139,7 +139,7 @@ R-heftet (s. 19–20) beskriver tre aksepterte alternativer hvis tungespiss-r ik
 
 ## 4. Ordlister for norsk /r/ — etter posisjon
 
-Ordene er kuratert fra R-heftets ordmateriale (Lillestrøm) og supplert med vanlige bokmålsord et 7–9-åring kjenner. «R i midten» og «r til slutt» finnes ikke i R-heftet og er satt sammen her (alle er ekte, kjente ord). 🖼️ = kan illustreres med ett bilde.
+Ordene er kuratert fra R-heftets ordmateriale (Lillestrøm) og supplert med vanlige bokmålsord et 7–9-åring kjenner. «r til slutt» finnes ikke i R-heftet og er satt sammen her (alle er ekte, kjente ord). 🖼️ = kan illustreres med ett bilde.
 
 ### 4.1 Initial r- (framlyd) — 10 ord
 - rosa 🖼️ (farge), rotte 🖼️, rev 🖼️, ris 🖼️, rakett 🖼️, radio 🖼️, rød 🖼️ (farge), ring 🖼️, regn 🖼️, robot 🖼️
@@ -170,9 +170,9 @@ Ordene er kuratert fra R-heftets ordmateriale (Lillestrøm) og supplert med vanl
 
 ---
 
-## 5. Øvelsespool: 24 øvelser som fyller 5:00 (300 sekunder)
+## 5. Øvelsespool: 22 øvelser som fyller 5:00 (300 sekunder)
 
-**Struktur:** 8 taleforberedende øvelser à 15 s (2:00) → 4 lyd-/remseøvelser à 15 s (1:00) → 12 ordøvelser à 10 s (2:00). Sum: 8×15 + 4×15 + 12×10 = **120 + 60 + 120 = 300 s**. Innholdet i ordøvelsene roterer (se rotasjonsplan under).
+**Struktur:** 8 taleforberedende øvelser à 15 s (2:00) → 4 lyd-/remseøvelser à 20 s (1:20) → 10 ordøvelser à 10 s (1:40). Sum: 8×15 + 4×20 + 10×10 = **120 + 80 + 100 = 300 s**. Innholdet i ordøvelsene roterer (se rotasjonsplan under).
 
 Appen bør: gi kort stemmeinstruks (2–3 s) + visuell modell, telle produksjoner, gi positiv tilbakemelding, og vise gjenværende tid. Barnet gjentar **etter** modellen («si etter meg»). Måltall: ≥50–70 produksjoner per økt (§ 2.2).
 
@@ -186,13 +186,13 @@ Appen bør: gi kort stemmeinstruks (2–3 s) + visuell modell, telle produksjone
 7. **«Klikkeknappen»** (plassering + hold) – 15 s. *«Lag klikkelyd med tunga mot ganen, tre ganger. Siste gang: hold tunga der oppe og pust inn gjennom nesa.»* (R-hefte tungeklask.)
 8. **«Drrr-traktoren»** (lyd, stemt) – 15 s. *«Si drrrrrrrr med stemme så lenge du klarer, som en traktor som kjører.»* (R-hefte: sett stemme på trillingen; også del av D-metoden.)
 
-### Blokk 2 — Lyd og remser (2:00–3:00), 4 × 15 s
-9. **«T-da-rekken»** (stavelseskjede) – 15 s. *«Si t-da-t-da-t-da i ett, uten pause, med godt trykk. Så lenge du klarer!»* (R-hefte øveremse 1B.)
-10. **«Vokalgarasjen»** (vokalrekke) – 15 s. *«Si t-de-t-de-t-de… nå bytter vi vokal!»* (Roterer t-da/t-di/t-do/t-du/t-dø/t-då fra dag til dag; R-hefte 1A.)
-11. **«T-dipp-t-dapp-t-desko»** (remse) – 15 s. *«T-dipp, t-dapp, t-desko — gjenta tre ganger fortere!»* (R-hefte remse.)
-12. **«Trollspråk-telling»** (remse, tall) – 15 s. *«Tell på trollspråk: t-detti, t-detti-en, t-detti-to, t-detti-tre!»* (R-hefte: tell 30–39.) (*Når trillen sitter:* erstattes av «tretti, tretti-en…».)
+### Blokk 2 — Lyd og remser (2:00–3:20), 4 × 20 s
+9. **«T-da-rekken»** (stavelseskjede) – 20 s. *«Si t-da-t-da-t-da i ett, uten pause, med godt trykk. Så lenge du klarer!»* (R-hefte øveremse 1B.)
+10. **«Vokalgarasjen»** (vokalrekke) – 20 s. *«Si t-de-t-de-t-de… nå bytter vi vokal!»* (Roterer t-da/t-di/t-do/t-du/t-dø/t-då fra dag til dag; R-hefte 1A.)
+11. **«T-dipp-t-dapp-t-desko»** (remse) – 20 s. *«T-dipp, t-dapp, t-desko — gjenta tre ganger fortere!»* (R-hefte remse.)
+12. **«Trollspråk-telling»** (remse, tall) – 20 s. *«Tell på trollspråk: t-detti, t-detti-en, t-detti-to, t-detti-tre!»* (R-hefte: tell 30–39.) (*Når trillen sitter:* erstattes av «tretti, tretti-en…».)
 
-### Blokk 3 — Ord (3:00–5:00), 12 × 10 s
+### Blokk 3 — Ord (3:20–5:00), 10 × 10 s
 Alle ordøvelser: *«Si ordet etter meg, tre ganger!»* — appen viser bilde + skriver ordet. Innholdet roterer etter nivå og dagstype (§ 5.1).
 
 13. **TR-ord** – 10 s. (trapp, tre, traktor, trikk, troll, tromme)
@@ -202,22 +202,20 @@ Alle ordøvelser: *«Si ordet etter meg, tre ganger!»* — appen viser bilde + 
 17. **GR-ord** – 10 s. (gris, gress, grønn, grøt, grotte, Grønland)
 18. **KR-ord** – 10 s. (krokodille, krabbe, kråke, krone, kritt, krok)
 19. **PR-ord** – 10 s. (prins, prinsesse, presang, propp, propell, premie)
-20. **R først** – 10 s. (rotte, rev, rakett, ring, robot, radio)
-21. **R i midten** – 10 s. (pære, øre, hare, kjøre, karusell, paraply)
-22. **R til slutt** – 10 s. (far, mor, bær, hår, dør, sur)
-23. **R + S** – 10 s. (bursdag, børste, fersken, kirsebær, marsipan, kors)
-24. **Mine ord** – 10 s. *«Nå er det dine ord!»* — foreldrenes 2–3 fokusord (Trondheims anbefaling: ~10 fokusord fra barnets hverdag) eller minimalpar-lek: «jis eller ris?» (R/J), «lis eller ris?» (R/L).
+20. **R til slutt** – 10 s. (far, mor, bær, hår, dør, sur)
+21. **R + S** – 10 s. (bursdag, børste, fersken, kirsebær, marsipan, kors)
+22. **Mine ord** – 10 s. *«Nå er det dine ord!»* — foreldrenes 2–3 fokusord (Trondheims anbefaling: ~10 fokusord fra barnets hverdag) eller minimalpar-lek: «jis eller ris?» (R/J), «lis eller ris?» (R/L).
 
 ### 5.1 Rotasjon og progresjon (100 dager)
-- **Nivå 1 (dag 1–30, trillen etableres):** Blokk 1–2 som beskrevet (t-da-fokus). Blokk 3: øvelse 13–16 fylles med **t-d-ord** (t-doll, t-dapp, t-domme, t-de, t-dikk, t-dyne…), øvelse 20–21 med framlyd-r og intervokalisk-r som *etterligningsord* (voksen sier, barnet gjentar — også hvis barnet ennå ikke triller). Dersom barnet ikke får trillen i det hele tatt første uker: fortsett, men les § 3.5 (alternativ r) og vurder kontakt med logoped via skolen.
-- **Nivå 2 (dag 31–70, trillen sitter i stavelser):** Øveremse 3 legges til (t-da-tra-ra); blokk 3 bruker «d-due → drue»-progresjonen (først t-d-versjonen, så ekte r) for øvelse 13–19; øvelse 20–23 tar i bruk ekte r-ord i alle posisjoner.
-- **Nivå 3 (dag 71–100, automatisering):** Randomiser rekkefølgen på øvelse 13–24 (variert praksis, § 2.2), legg til 2-ordsfraser («rød rose», «traktor kjører», «sur melk») og fokusord i hverdagsbruk (les høyt, spill, samtale). Trondheim: «finne rundt ti fokusord … og øve ekstra på» + overføring via dikt, gåter, rim, spill.
+- **Nivå 1 (dag 1–30, trillen etableres):** Blokk 1–2 som beskrevet (t-da-fokus). Blokk 3: øvelse 13–16 fylles med **t-d-ord** (t-doll, t-dapp, t-domme, t-de, t-dikk, t-dyne…), øvelse 20 med r i utlyd som *etterligningsord* (voksen sier, barnet gjentar — også hvis barnet ennå ikke triller). Dersom barnet ikke får trillen i det hele tatt første uker: fortsett, men les § 3.5 (alternativ r) og vurder kontakt med logoped via skolen.
+- **Nivå 2 (dag 31–70, trillen sitter i stavelser):** Øveremse 3 legges til (t-da-tra-ra); blokk 3 bruker «d-due → drue»-progresjonen (først t-d-versjonen, så ekte r) for øvelse 13–19; øvelse 20–21 tar i bruk ekte r-ord.
+- **Nivå 3 (dag 71–100, automatisering):** Randomiser rekkefølgen på øvelse 13–22 (variert praksis, § 2.2), legg til 2-ordsfraser («rød rose», «traktor kjører», «sur melk») og fokusord i hverdagsbruk (les høyt, spill, samtale). Trondheim: «finne rundt ti fokusord … og øve ekstra på» + overføring via dikt, gåter, rim, spill.
 - **Dagstype-rotering (familiens «tda-dager» vs «ord-dager» justert):** Hver økt inneholder alltid blokk 1 + blokk 2, og blokk 3 blander **2–3 konsonantforbindelsesgrupper + 1–2 posisjonsgrupper**. Ren «bare tda» eller «bare ord»-dag anbefales ikke etter at trillen er etablert (randomisert praksis); før etablering er blokkering greit.
 
 ### 5.2 Oppsummering av forsøksbelastning
 - Blokk 1: ~8–10 lyd-/plasseringsproduksjoner (øvelse 7–8 utgjør hoveddelen av taleproduksjonen).
 - Blokk 2: ~40–60 produksjoner (t-da-kjeder, remser).
-- Blokk 3: ~36–48 ordproduksjoner (12 øvelser × 3–4 repetisjoner).
+- Blokk 3: ~30–40 ordproduksjoner (10 øvelser × 3–4 repetisjoner).
 - **Totalt: ~85–110 produksjoner per økt** — innenfor det dokumenterte området 50–100+ (§ 2.2), forutsatt at appen holder instruksjoner korte og tempoet oppe.
 
 ---
@@ -234,7 +232,7 @@ Alle ordøvelser: *«Si ordet etter meg, tre ganger!»* — appen viser bilde + 
 
 **2:00–3:00 Lyd og remser (4 øvelser × 15 s):** 9) T-da-rekken 10) Vokalgarasjen 11) T-dipp-t-dapp-t-desko 12) Trollspråk-telling (nivå 2+: Øveremse 3).
 
-**3:00–5:00 Ord (12 øvelser × 10 s):** 13) TR-ord 14) DR-ord 15) BR-ord 16) FR-ord 17) GR-ord 18) KR-ord 19) PR-ord 20) R først 21) R i midten 22) R til slutt 23) R + S 24) Mine ord. — Innhold roterer per dag/nivå (§ 5.1).
+**3:20–5:00 Ord (10 øvelser × 10 s):** 13) TR-ord 14) DR-ord 15) BR-ord 16) FR-ord 17) GR-ord 18) KR-ord 19) PR-ord 20) R til slutt 21) R + S 22) Mine ord. — Innhold roterer per dag/nivå (§ 5.1).
 
 ### Regler for appen
 - Telleknapp/forsøksteller; mål ≥50 (uttrykt som «stjerner»).

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   BLOCK1,
   BLOCK2,
+  BLOCK3,
   TOTAL_SECONDS,
   currentExercise,
   levelForDay,
@@ -34,7 +35,7 @@ export function Session({
   onExit: () => void;
 }) {
   const [ms, setMs] = useState(initialMs);
-  const [attempts, setAttempts] = useState(initialAttempts);
+  const [, setAttempts] = useState(initialAttempts);
   const [paused, setPaused] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [missing, setMissing] = useState<string[]>([]);
@@ -145,13 +146,6 @@ export function Session({
     playClip(clip);
   }, [cur.ex.audio, playClip]);
 
-  const addAttempt = () => {
-    const next = attemptsRef.current + 1;
-    attemptsRef.current = next;
-    setAttempts(next);
-    if (navigator.vibrate) navigator.vibrate(10);
-  };
-
   const saveProgress = () => {
     commitNow();
     onProgress(msRef.current, attemptsRef.current);
@@ -163,6 +157,16 @@ export function Session({
       : cur.block === 2
         ? BLOCK1.length + cur.index + 1
         : BLOCK1.length + BLOCK2.length + cur.index + 1;
+  const screens = BLOCK1.length + BLOCK2.length + BLOCK3.length;
+
+  // Én stjerne per skjerm man har kommet til — ingen knapp å trykke på.
+  useEffect(() => {
+    if (done <= attemptsRef.current) return;
+    attemptsRef.current = done;
+    setAttempts(done);
+    onProgress(msRef.current, done);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [done]);
 
   return (
     <div className="session">
@@ -180,13 +184,16 @@ export function Session({
         <div className="timer" aria-live="off">
           {fmt(ms)}
         </div>
-        <div className="stars">
-          <span aria-hidden>⭐</span> {attempts}
+        <div className="stars" aria-label={`${done} av ${screens} stjerner`}>
+          <span key={done} className="star-pop" aria-hidden>
+            ⭐
+          </span>{" "}
+          {done}
         </div>
       </div>
 
       <div className="bar" aria-hidden>
-        {Array.from({ length: 24 }).map((_, i) => (
+        {Array.from({ length: screens }).map((_, i) => (
           <span key={i} className={i < done ? "seg on" : "seg"} />
         ))}
       </div>
@@ -220,11 +227,6 @@ export function Session({
           <p className="muted">Modell-lyden er ikke lagt inn ennå.</p>
         )}
       </div>
-
-      <button className="star-btn" onClick={addAttempt}>
-        <span aria-hidden>⭐</span>
-        <span>Si det!</span>
-      </button>
 
       {paused && (
         <div className="pause-overlay">

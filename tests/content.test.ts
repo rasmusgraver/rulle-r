@@ -11,12 +11,12 @@ import {
   wordsForDay,
 } from "../src/content.ts";
 
-test("innholdsstrukturen følger opplegget: 8 + 4 + 12 øvelser = 300 s", () => {
+test("innholdsstrukturen følger opplegget: 8 + 4 + 10 øvelser = 300 s", () => {
   assert.equal(BLOCK1.length, 8);
   assert.equal(BLOCK2.length, 4);
-  assert.equal(BLOCK3.length, 12);
-  assert.equal(TOTAL_SECONDS, 8 * 15 + 4 * 15 + 12 * 10);
-  assert.equal(EXERCISES.length, 24);
+  assert.equal(BLOCK3.length, 10);
+  assert.equal(TOTAL_SECONDS, 8 * 15 + 4 * 20 + 10 * 10);
+  assert.equal(EXERCISES.length, 22);
 });
 
 test("currentExercise følger blokkene på grensene", () => {
@@ -30,20 +30,23 @@ test("currentExercise følger blokkene på grensene", () => {
   assert.equal(b2.block, 2);
   assert.equal(b2.ex.id, "tda-rekken");
 
-  const b3 = currentExercise(180_000);
+  assert.equal(currentExercise(139_999).ex.id, "tda-rekken");
+  assert.equal(currentExercise(140_000).ex.id, "vokalgarasjen");
+
+  const b3 = currentExercise(200_000);
   assert.equal(b3.block, 3);
   assert.equal(b3.ex.id, "tr");
 
   const last = currentExercise(TOTAL_SECONDS * 1000 - 1);
   assert.equal(last.ex.id, "mine-ord");
-  assert.equal(last.index, 11);
+  assert.equal(last.index, 9);
 });
 
 test("currentExercise klemmer indeksen innenfor blokken", () => {
   const past = currentExercise(TOTAL_SECONDS * 1000 + 10_000);
   assert.equal(past.ex.id, "mine-ord");
-  assert.equal(past.index, 11);
-  assert.equal(past.total, 12);
+  assert.equal(past.index, 9);
+  assert.equal(past.total, 10);
 });
 
 test("levelForDay deler dagene i 1–30, 31–70, 71–100", () => {

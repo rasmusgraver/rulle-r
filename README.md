@@ -19,4 +19,4 @@ Deploy skjer automatisk til GitHub Pages fra `main`.
 
 ## Innhold
 
-Øktstrukturen (8 × 15 s taleforberedelse, 4 × 15 s lyd/remse, 12 × 10 s ord = 300 s) og ordlistene bygger på en gjennomgang av ASHA, Statped, Lillestrøm kommunes R-hefte og Trondheim kommunes D-metode. Se `docs/opplegg.md`.
+Øktstrukturen (8 × 15 s taleforberedelse, 4 × 20 s lyd/remse, 10 × 10 s ord = 300 s) og ordlistene bygger på en gjennomgang av ASHA, Statped, Lillestrøm kommunes R-hefte og Trondheim kommunes D-metode. Se `docs/opplegg.md`.

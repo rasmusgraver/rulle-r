@@ -220,22 +220,28 @@ export function Road({
               strokeDasharray="5 5"
               opacity="0.95"
             />
-            <g transform={`translate(${goal.x} ${goal.y - 34})`}>
-              <rect x="-14" y="-20" width="28" height="4" rx="2" fill="#ffcf4d" stroke="#c98a1b" strokeWidth="1.5" />
-              <path
-                d="M-13 -16 L13 -16 L11 -7 Q11 2 0 2 Q-11 2 -11 -7 Z"
-                fill="#ffcf4d"
-                stroke="#c98a1b"
-                strokeWidth="2"
-              />
-              <path d="M-13 -13 a7 7 0 0 0 0 11" fill="none" stroke="#c98a1b" strokeWidth="2.5" />
-              <path d="M13 -13 a7 7 0 0 1 0 11" fill="none" stroke="#c98a1b" strokeWidth="2.5" />
-              <rect x="-3" y="2" width="6" height="7" fill="#e0a52a" />
-              <rect x="-9" y="9" width="18" height="4" rx="2" fill="#c98a1b" />
-              <path
-                d="M0 -11 l2.3 4.6 5.1 0.7 -3.7 3.6 0.9 5.1 -4.6 -2.4 -4.6 2.4 0.9 -5.1 -3.7 -3.6 5.1 -0.7 z"
-                fill="#fff8dc"
-              />
+            <g transform={`translate(${goal.x} ${goal.y - 21})`}>
+              {/* tårnene */}
+              <rect x="-22" y="-30" width="12" height="30" fill="#f6ecd8" stroke="#c9b48f" strokeWidth="1.5" />
+              <rect x="10" y="-30" width="12" height="30" fill="#f6ecd8" stroke="#c9b48f" strokeWidth="1.5" />
+              <rect x="-10" y="-26" width="20" height="26" fill="#fbf3e2" stroke="#c9b48f" strokeWidth="1.5" />
+              {/* kamtak på midtbygget */}
+              <rect x="-10" y="-31" width="4.5" height="5" fill="#fbf3e2" stroke="#c9b48f" strokeWidth="1.2" />
+              <rect x="-2.25" y="-31" width="4.5" height="5" fill="#fbf3e2" stroke="#c9b48f" strokeWidth="1.2" />
+              <rect x="5.5" y="-31" width="4.5" height="5" fill="#fbf3e2" stroke="#c9b48f" strokeWidth="1.2" />
+              {/* tak */}
+              <path d="M-24 -30 L-16 -45 L-8 -30 Z" fill="#c25a4e" stroke="#9d463c" strokeWidth="1.2" strokeLinejoin="round" />
+              <path d="M8 -30 L16 -45 L24 -30 Z" fill="#c25a4e" stroke="#9d463c" strokeWidth="1.2" strokeLinejoin="round" />
+              {/* flagg */}
+              <path d="M-16 -45 v-7" stroke="#8a6a4a" strokeWidth="1.8" />
+              <path d="M-16 -52 l7.5 2.4 -7.5 2.4 z" fill="#ffcf4d" />
+              <path d="M16 -45 v-7" stroke="#8a6a4a" strokeWidth="1.8" />
+              <path d="M16 -52 l7.5 2.4 -7.5 2.4 z" fill="#ffcf4d" />
+              {/* vindu og port */}
+              <rect x="-18" y="-24" width="4" height="6" rx="1.6" fill="#8a5a33" />
+              <rect x="14" y="-24" width="4" height="6" rx="1.6" fill="#8a5a33" />
+              <rect x="-2.5" y="-20" width="5" height="6" rx="1.6" fill="#8a5a33" />
+              <path d="M-6 0 v-9 a6 6 0 0 1 12 0 v9 z" fill="#8a5a33" stroke="#6f4526" strokeWidth="1.2" />
             </g>
           </g>
         )}

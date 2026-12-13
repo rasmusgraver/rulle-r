@@ -109,11 +109,11 @@ export const EXERCISES: Exercise[] = [
     audio: "drrr",
   },
 
-  // Blokk 2 — lyd og remser, 4 × 15 s
+  // Blokk 2 — lyd og remser, 4 × 20 s
   {
     id: "tda-rekken",
     block: 2,
-    seconds: 15,
+    seconds: 20,
     title: "T-da-rekken",
     instruction: "Si t-da-t-da-t-da i ett, uten pause, med godt trykk. Så lenge du klarer!",
     emoji: "🎵",
@@ -122,7 +122,7 @@ export const EXERCISES: Exercise[] = [
   {
     id: "vokalgarasjen",
     block: 2,
-    seconds: 15,
+    seconds: 20,
     title: "Vokalgarasjen",
     instruction: "Si t-de-t-de-t-de. Nå bytter vi vokal!",
     emoji: "🔤",
@@ -131,7 +131,7 @@ export const EXERCISES: Exercise[] = [
   {
     id: "tdipp",
     block: 2,
-    seconds: 15,
+    seconds: 20,
     title: "T-dipp t-dapp",
     instruction: "T-dipp, t-dapp, t-desko — gjenta tre ganger, fortere og fortere!",
     emoji: "🥁",
@@ -140,14 +140,14 @@ export const EXERCISES: Exercise[] = [
   {
     id: "trollsprak",
     block: 2,
-    seconds: 15,
+    seconds: 20,
     title: "Trollspråk-telling",
     instruction: "Tell på trollspråk: t-detti, t-detti-en, t-detti-to, t-detti-tre!",
     emoji: "🧌",
     audio: "tdetti",
   },
 
-  // Blokk 3 — ord, 12 × 10 s
+  // Blokk 3 — ord, 10 × 10 s
   {
     id: "tr",
     block: 3,
@@ -220,24 +220,6 @@ export const EXERCISES: Exercise[] = [
     words: W(["prins", "prinsesse", "presang", "propp", "propell", "premie"]),
   },
   {
-    id: "r-forst",
-    block: 3,
-    seconds: 10,
-    title: "R først",
-    instruction: "Si ordet etter meg, tre ganger!",
-    emoji: "🚀",
-    words: W(["rotte", "rev", "rakett", "ring", "robot", "radio"]),
-  },
-  {
-    id: "r-midt",
-    block: 3,
-    seconds: 10,
-    title: "R i midten",
-    instruction: "Si ordet etter meg, tre ganger!",
-    emoji: "🍐",
-    words: W(["pære", "øre", "hare", "kjøre", "karusell", "paraply"]),
-  },
-  {
     id: "r-slutt",
     block: 3,
     seconds: 10,
@@ -272,8 +254,6 @@ export const BLOCK2 = EXERCISES.filter((e) => e.block === 2);
 export const BLOCK3 = EXERCISES.filter((e) => e.block === 3);
 
 export const TOTAL_SECONDS = 300;
-export const ATTEMPT_GOAL = 50;
-
 export type CurrentExercise = {
   ex: Exercise;
   index: number;
@@ -282,7 +262,7 @@ export type CurrentExercise = {
 };
 
 export const BLOCK1_END_MS = BLOCK1.length * 15_000;
-export const BLOCK2_END_MS = BLOCK1_END_MS + BLOCK2.length * 15_000;
+export const BLOCK2_END_MS = BLOCK1_END_MS + BLOCK2.length * 20_000;
 
 export function currentExercise(ms: number): CurrentExercise {
   if (ms < BLOCK1_END_MS) {
@@ -290,7 +270,7 @@ export function currentExercise(ms: number): CurrentExercise {
     return { ex: BLOCK1[i], index: i, block: 1, total: BLOCK1.length };
   }
   if (ms < BLOCK2_END_MS) {
-    const i = Math.min(BLOCK2.length - 1, Math.floor((ms - BLOCK1_END_MS) / 15_000));
+    const i = Math.min(BLOCK2.length - 1, Math.floor((ms - BLOCK1_END_MS) / 20_000));
     return { ex: BLOCK2[i], index: i, block: 2, total: BLOCK2.length };
   }
   const i = Math.min(BLOCK3.length - 1, Math.floor((ms - BLOCK2_END_MS) / 10_000));
