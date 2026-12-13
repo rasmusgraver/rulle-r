@@ -10,12 +10,12 @@ import {
   isProgramLocked,
   moneyFor,
   outstandingDays,
+  wordIndexFor,
 } from "../src/logic.ts";
 
 const install = "2026-12-05";
 
-test("dag 1 er installasjonsdagen, dag 100 er 99 dager senere", () => {
-  assert.equal(dateForDay(install, 1), "2026-12-05");
+test("dag 1 er installasjonsdagen, dag 100 er 99 dager senere", () => {  assert.equal(dateForDay(install, 1), "2026-12-05");
   assert.equal(dateForDay(install, 100), addDays(install, 99));
 });
 
@@ -76,4 +76,13 @@ test("isAnimalUnlocked låser spesialdyr på milepæler", () => {
   assert.equal(isAnimalUnlocked(10, 9), false);
   assert.equal(isAnimalUnlocked(10, 10), true);
   assert.equal(isAnimalUnlocked(10, 50), true);
+});
+test("ordøvelsene bytter ord hvert femte sekund", () => {
+  assert.equal(wordIndexFor(0, 3), 0);
+  assert.equal(wordIndexFor(4999, 3), 0);
+  assert.equal(wordIndexFor(5000, 3), 1);
+  assert.equal(wordIndexFor(9999, 3), 1);
+  assert.equal(wordIndexFor(10000, 3), 2);
+  assert.equal(wordIndexFor(15000, 3), 0);
+  assert.equal(wordIndexFor(5000, 0), 0);
 });

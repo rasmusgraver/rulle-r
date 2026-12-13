@@ -76,3 +76,12 @@ export function isAnimalUnlocked(unlockAt: number | undefined, completedTotal: n
   if (!unlockAt) return true;
   return completedTotal >= unlockAt;
 }
+
+/** Hvor lenge hvert ord i ordøvelsene vises før det byttes ut. */
+export const WORD_STEP_MS = 5000;
+
+/** Hvilket ord i lista som vises på et gitt tidspunkt i en ordøvelse. */
+export function wordIndexFor(ms: number, count: number): number {
+  if (count <= 0) return 0;
+  return Math.floor(Math.max(0, ms) / WORD_STEP_MS) % count;
+}

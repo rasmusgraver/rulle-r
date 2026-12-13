@@ -7,6 +7,7 @@ import {
   levelForDay,
   wordsForDay,
 } from "./content";
+import { wordIndexFor } from "./logic";
 
 const TOTAL_MS = TOTAL_SECONDS * 1000;
 
@@ -51,7 +52,7 @@ export function Session({
     () => (cur.block === 3 ? wordsForDay(cur.ex, day, level) : []),
     [cur, day, level],
   );
-  const wordIndex = cur.block === 3 ? Math.floor(ms / 3000) % Math.max(1, words.length) : 0;
+  const wordIndex = cur.block === 3 ? wordIndexFor(ms, words.length) : 0;
 
   const commitNow = () => {
     if (runningSince.current !== null) {
