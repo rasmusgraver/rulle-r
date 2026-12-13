@@ -50,6 +50,7 @@ export default function App() {
   const [screen, setScreen] = useState<Screen>("home");
   const [doneDay, setDoneDay] = useState<number | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [confirmStartOver, setConfirmStartOver] = useState(false);
   const stateRef = useRef<AppState | null>(null);
   const pressTimer = useRef<number | null>(null);
 
@@ -140,6 +141,15 @@ export default function App() {
     pressTimer.current = null;
   };
 
+  const startOver = () => {
+    resetState().then((fresh) => {
+      setConfirmStartOver(false);
+      persist(fresh);
+      setScreen("home");
+      setToast("Blankt ark — lykke til!");
+    });
+  };
+
   useEffect(() => {
     if (!toast) return;
     const id = window.setTimeout(() => setToast(null), 2000);
@@ -203,6 +213,25 @@ export default function App() {
             Det har samlet seg {out} dager som ikke er trent. RulleR stopper når det blir mer enn tre.
           </p>
           <p className="muted">Fremgangen er lagret. Snakk med en voksen om hvordan dere vil fortsette.</p>
+          {confirmStartOver ? (
+            <div className="reset-confirm">
+              <p>
+                <strong>Er du sikker?</strong> All fremgang slettes, og du begynner helt på nytt med dag 1.
+              </p>
+              <div className="reset-actions">
+                <button className="primary" onClick={startOver}>
+                  Ja, start forfra
+                </button>
+                <button className="ghost" onClick={() => setConfirmStartOver(false)}>
+                  Avbryt
+                </button>
+              </div>
+            </div>
+          ) : (
+            <button className="primary" onClick={() => setConfirmStartOver(true)}>
+              Start forfra
+            </button>
+          )}
         </div>
       </div>
     );
