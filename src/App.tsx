@@ -121,7 +121,9 @@ export default function App() {
   };
 
   const jumpToMe = () => {
-    const el = document.querySelector<SVGGElement>(".day-marker.available");
+    const el =
+      document.querySelector<SVGGElement>(".day-marker.available") ??
+      document.querySelector<SVGGElement>(".animal-here");
     el?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
 
