@@ -36,6 +36,7 @@ export function Session({
   const [attempts, setAttempts] = useState(initialAttempts);
   const [paused, setPaused] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [missing, setMissing] = useState<string[]>([]);
 
   const msRef = useRef(initialMs);
   const attemptsRef = useRef(initialAttempts);
@@ -59,16 +60,24 @@ export function Session({
     }
   };
 
+  const markMissing = useCallback((clip: string) => {
+    setMissing((m) => (m.includes(clip) ? m : [...m, clip]));
+  }, []);
+
   const playClip = useCallback((clip: string) => {
     lastAudio.current = clip;
     audioRef.current?.pause();
     const a = new Audio(`${import.meta.env.BASE_URL}audio/${clip}.m4a`);
     audioRef.current = a;
+    a.addEventListener("ended", () => setPlaying(false));
     void a.play().then(
       () => setPlaying(true),
-      () => setPlaying(false),
+      () => {
+        setPlaying(false);
+        markMissing(clip);
+      },
     );
-  }, []);
+  }, [markMissing]);
 
   // Klokke: teller bare aktiv tid mens appen er synlig.
   useEffect(() => {
@@ -196,10 +205,13 @@ export function Session({
           </div>
         )}
 
-        {cur.ex.audio && (
+        {cur.ex.audio && !missing.includes(cur.ex.audio) && (
           <button className="model-btn" onClick={() => playClip(cur.ex.audio!)}>
             {playing ? "🔊 Hør igjen" : "🔊 Hør modellen"}
           </button>
+        )}
+        {cur.ex.audio && missing.includes(cur.ex.audio) && (
+          <p className="muted">Modell-lyden er ikke lagt inn ennå.</p>
         )}
       </div>
 
