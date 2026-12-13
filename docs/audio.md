@@ -13,3 +13,15 @@ Appen spiller en lydfil når en øvelse med `audio`-felt aktiveres. Filene ligge
 | Trollspråk-telling | `tdetti.m4a` | «t-detti, t-detti-en, t-detti-to» |
 
 Ordøvelsene har bevisst ingen lyd: en voksen sier ordet. Skal de få modell-lyd senere, legges `ord-<ord>.m4a` i samme mappe og kobles på i `src/content.ts`.
+
+## Kilder og lisens
+
+| Fil | Kilde | Lisens |
+| --- | --- | --- |
+| `brrr.m4a` | [Bilabial trill.ogg](https://commons.wikimedia.org/wiki/File:Bilabial_trill.ogg), Wikimedia Commons | CC BY-SA 3.0 |
+| `prrr.m4a` | [Voiceless bilabial trill.ogg](https://commons.wikimedia.org/wiki/File:Voiceless_bilabial_trill.ogg), Wikimedia Commons | CC0 |
+| `drrr.m4a` | [Alveolar trill.ogg](https://commons.wikimedia.org/wiki/File:Alveolar_trill.ogg), Wikimedia Commons | CC BY-SA 3.0 |
+
+Filene er konvertert til mono AAC i 44,1 kHz, støytrimmet og normert til −16 LUFS, slik at de spiller likt på iPhone og Android. CC BY-SA-filene krever kreditering — den står på dyrevalg-skjermen i appen og må bli stående.
+
+De fire t-remse-øvelsene (`tda`, `tde`, `tdipp`, `tdetti`) har ingen fri kilde og må spilles inn med stemme.

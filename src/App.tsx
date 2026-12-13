@@ -335,6 +335,9 @@ export default function App() {
           })}
         </div>
         <p className="muted center">Lås opp flere dyr ved å fullføre milepæler!</p>
+        <p className="muted center credits">
+          Modell-lyd: Wikimedia Commons (CC0 / CC BY-SA 3.0)
+        </p>
       </div>
     );
   }

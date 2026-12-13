@@ -570,6 +570,12 @@ h2 {
   margin-top: 16px;
 }
 
+.credits {
+  font-size: 11px;
+  margin-top: 4px;
+  opacity: 0.8;
+}
+
 /* ---------- Installasjon / låst ---------- */
 
 .install,

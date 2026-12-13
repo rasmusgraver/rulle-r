@@ -71,11 +71,16 @@ export function Session({
     const a = new Audio(`${import.meta.env.BASE_URL}audio/${clip}.m4a`);
     audioRef.current = a;
     a.addEventListener("ended", () => setPlaying(false));
+    // Kode 4 = kilden finnes ikke / kan ikke dekodes. Autoplay-blokkering skal
+    // ikke skjule knappen, så vi sjekker feilkoden og ikke bare avslaget.
+    a.addEventListener("error", () => {
+      if (a.error?.code === 4) markMissing(clip);
+    });
     void a.play().then(
       () => setPlaying(true),
       () => {
         setPlaying(false);
-        markMissing(clip);
+        if (a.error?.code === 4) markMissing(clip);
       },
     );
   }, [markMissing]);
