@@ -50,8 +50,10 @@ test("currentExercise klemmer indeksen innenfor blokken", () => {
   assert.equal(past.total, 10);
 });
 
-test("levelForDay deler dagene i 1–50, 51–70, 71–100", () => {
-  assert.equal(levelForDay(1), 1);
+test("levelForDay deler dagene i 1–20, 21–50, 51–70, 71–100", () => {
+  assert.equal(levelForDay(1), 0);
+  assert.equal(levelForDay(20), 0);
+  assert.equal(levelForDay(21), 1);
   assert.equal(levelForDay(50), 1);
   assert.equal(levelForDay(51), 2);
   assert.equal(levelForDay(70), 2);
@@ -64,16 +66,28 @@ test("exerciseForDay gir enkle varianter før dag 51 og ekte r-ord etter", () =>
   const rS = EXERCISES.find((e) => e.id === "r-s")!;
   const mine = EXERCISES.find((e) => e.id === "mine-ord")!;
 
+  assert.equal(exerciseForDay(rSlutt, 20).id, "d-forst");
+  assert.equal(exerciseForDay(rSlutt, 21).id, "r-forst");
   assert.equal(exerciseForDay(rSlutt, 50).id, "r-forst");
   assert.equal(exerciseForDay(rSlutt, 51).id, "r-slutt");
+  assert.equal(exerciseForDay(rS, 20).id, "d-vokal");
   assert.equal(exerciseForDay(rS, 50).id, "r-vokal");
   assert.equal(exerciseForDay(rS, 51).id, "r-s");
+  assert.equal(exerciseForDay(mine, 20).id, "mine-ord-d");
   assert.equal(exerciseForDay(mine, 50).id, "mine-ord-enkel");
   assert.equal(exerciseForDay(mine, 51).id, "mine-ord");
 
   // Enkle ord i hele den enkle perioden.
   assert.deepEqual(wordsForDay(exerciseForDay(rSlutt, 50), 6, levelForDay(1)), ["ro", "ris", "rive", "rygg", "ratt", "rull"]);
   assert.ok(!wordsForDay(rSlutt, 50, levelForDay(50)).some((w) => w.endsWith("r")));
+});
+
+test("nivå 0 bruker d i stedet for r i alle ordøvelser", () => {
+  for (const ex of BLOCK3) {
+    const words = ex.words![0];
+    assert.ok(words.length >= 3, ex.id);
+    assert.ok(!words.some((w) => w.includes("r")), `${ex.id}: ${words.join(", ")}`);
+  }
 });
 
 test("wordsForDay roterer listen per dag og beholder innholdet", () => {

@@ -1,4 +1,4 @@
-export type Level = 1 | 2 | 3;
+export type Level = 0 | 1 | 2 | 3;
 
 export type Animal = {
   id: string;
@@ -41,10 +41,45 @@ export type Exercise = {
   early?: Exercise;
 };
 
-const W = (w: string[]) => ({ 1: w, 2: w, 3: w } as Record<Level, string[]>);
+const W = (w: string[]) => ({ 0: w, 1: w, 2: w, 3: w } as Record<Level, string[]>);
 
-// Enkle varianter for de tre siste lukene fram til dag 50: r i forlyd og
-// trill i stavelser, uten r i utlyd eller r+s.
+/** Nivå 0: samme ord, men d i stedet for r (t-doll, f-dosk …). */
+const WD = (zero: string[], rest: string[]) =>
+  ({ 0: zero, 1: rest, 2: rest, 3: rest } as Record<Level, string[]>);
+
+// Nivå 0 (dag 1–20): ingen ekte r — d trer inn i stedet.
+const D_FORST: Exercise = {
+  id: "d-forst",
+  block: 3,
+  seconds: 10,
+  title: "D først",
+  instruction: "Si ordet etter meg, tre ganger!",
+  emoji: "🚗",
+  words: W(["do", "dis", "dive", "dygg", "datt", "dull"]),
+};
+
+const D_VOKAL: Exercise = {
+  id: "d-vokal",
+  block: 3,
+  seconds: 10,
+  title: "D + vokal",
+  instruction: "Si da, de, di, do, du — tre ganger!",
+  emoji: "🎈",
+  words: W(["da", "de", "di", "do", "du"]),
+};
+
+const D_MINE_ORD: Exercise = {
+  id: "mine-ord-d",
+  block: 3,
+  seconds: 10,
+  title: "Mine ord",
+  instruction: "Be en voksen si ordet. Si etter, tre ganger!",
+  emoji: "⭐",
+  words: W(["do", "dis", "dull"]),
+};
+
+// Dag 21–50: enkle varianter med r i forlyd og trill i stavelser, uten r i
+// utlyd eller r+s.
 const EARLY_R_FORST: Exercise = {
   id: "r-forst",
   block: 3,
@@ -52,6 +87,8 @@ const EARLY_R_FORST: Exercise = {
   title: "R først",
   instruction: "Si ordet etter meg, tre ganger!",
   emoji: "🚗",
+  minDay: 21,
+  early: D_FORST,
   words: W(["ro", "ris", "rive", "rygg", "ratt", "rull"]),
 };
 
@@ -62,6 +99,8 @@ const EARLY_R_VOKAL: Exercise = {
   title: "R + vokal",
   instruction: "Si ra, re, ri, ro, ru — tre ganger!",
   emoji: "🎈",
+  minDay: 21,
+  early: D_VOKAL,
   words: W(["ra", "re", "ri", "ro", "ru"]),
 };
 
@@ -72,6 +111,8 @@ const EARLY_MINE_ORD: Exercise = {
   title: "Mine ord",
   instruction: "Be en voksen si ordet. Si etter, tre ganger!",
   emoji: "⭐",
+  minDay: 21,
+  early: D_MINE_ORD,
   words: W(["ro", "ris", "rull"]),
 };
 
@@ -192,6 +233,7 @@ export const EXERCISES: Exercise[] = [
     instruction: "Si ordet etter meg, tre ganger!",
     emoji: "🛤️",
     words: {
+      0: ["t-dapp", "t-de", "t-due", "t-dikk", "t-doll", "t-domme"],
       1: ["t-dapp", "t-dre", "t-daktor", "t-dikk", "t-doll", "t-domme"],
       2: ["trapp", "tre", "traktor", "trikk", "troll", "tromme"],
       3: ["trapp", "tre", "traktor", "trikk", "troll", "tromme"],
@@ -205,6 +247,7 @@ export const EXERCISES: Exercise[] = [
     instruction: "Si ordet etter meg, tre ganger!",
     emoji: "🍇",
     words: {
+      0: ["d-due", "d-dage", "d-dåpe", "d-donning", "d-dikke", "d-dible"],
       1: ["d-due", "d-dage", "d-dåpe", "d-donning", "d-dikke", "d-dible"],
       2: ["drue", "drage", "dråpe", "dronning", "drikke", "drible"],
       3: ["drue", "drage", "dråpe", "dronning", "drikke", "drible"],
@@ -217,7 +260,10 @@ export const EXERCISES: Exercise[] = [
     title: "BR-ord",
     instruction: "Si ordet etter meg, tre ganger!",
     emoji: "🌉",
-    words: W(["bro", "brød", "bror", "briller", "brannbil", "brokkoli"]),
+    words: WD(
+      ["b-do", "b-død", "b-dille", "b-dannbil", "b-dokkoli", "b-dumle"],
+      ["bro", "brød", "bror", "briller", "brannbil", "brokkoli"],
+    ),
   },
   {
     id: "fr",
@@ -226,7 +272,10 @@ export const EXERCISES: Exercise[] = [
     title: "FR-ord",
     instruction: "Si ordet etter meg, tre ganger!",
     emoji: "🐸",
-    words: W(["frosk", "frukt", "frø", "fredag", "frimerke", "frisør"]),
+    words: WD(
+      ["f-dosk", "f-dukt", "f-dø", "f-dedag", "f-disk", "f-disø"],
+      ["frosk", "frukt", "frø", "fredag", "frimerke", "frisør"],
+    ),
   },
   {
     id: "gr",
@@ -235,7 +284,10 @@ export const EXERCISES: Exercise[] = [
     title: "GR-ord",
     instruction: "Si ordet etter meg, tre ganger!",
     emoji: "🐷",
-    words: W(["gris", "gress", "grønn", "grøt", "grotte", "grå"]),
+    words: WD(
+      ["g-dis", "g-dess", "g-dønn", "g-døt", "g-dotte", "g-då"],
+      ["gris", "gress", "grønn", "grøt", "grotte", "grå"],
+    ),
   },
   {
     id: "kr",
@@ -244,7 +296,10 @@ export const EXERCISES: Exercise[] = [
     title: "KR-ord",
     instruction: "Si ordet etter meg, tre ganger!",
     emoji: "🐊",
-    words: W(["krokodille", "krabbe", "kråke", "krone", "kritt", "krok"]),
+    words: WD(
+      ["k-dokodille", "k-dabbe", "k-dåke", "k-done", "k-ditt", "k-dok"],
+      ["krokodille", "krabbe", "kråke", "krone", "kritt", "krok"],
+    ),
   },
   {
     id: "pr",
@@ -253,7 +308,10 @@ export const EXERCISES: Exercise[] = [
     title: "PR-ord",
     instruction: "Si ordet etter meg, tre ganger!",
     emoji: "👑",
-    words: W(["prins", "prinsesse", "presang", "propp", "propell", "premie"]),
+    words: WD(
+      ["p-dins", "p-dinsesse", "p-desang", "p-dopp", "p-dopell", "p-demie"],
+      ["prins", "prinsesse", "presang", "propp", "propell", "premie"],
+    ),
   },
   {
     id: "r-slutt",
@@ -265,6 +323,7 @@ export const EXERCISES: Exercise[] = [
     minDay: 51,
     early: EARLY_R_FORST,
     words: {
+      0: ["do", "dis", "dive", "dygg", "datt", "dull"],
       1: ["ro", "ris", "rive", "rygg", "ratt", "rull"],
       2: ["far", "mor", "bær", "hår", "dør", "sur"],
       3: ["far", "mor", "bær", "hår", "dør", "sur"],
@@ -280,6 +339,7 @@ export const EXERCISES: Exercise[] = [
     minDay: 51,
     early: EARLY_R_VOKAL,
     words: {
+      0: ["da", "de", "di", "do", "du"],
       1: ["ra", "re", "ri", "ro", "ru"],
       2: ["bursdag", "børste", "fersken", "kirsebær", "marsipan", "kors"],
       3: ["bursdag", "børste", "fersken", "kirsebær", "marsipan", "kors"],
@@ -296,6 +356,7 @@ export const EXERCISES: Exercise[] = [
     minDay: 51,
     early: EARLY_MINE_ORD,
     words: {
+      0: ["do", "dis", "dull"],
       1: ["ro", "ris", "rull"],
       2: ["rose", "traktor", "troll"],
       3: ["rose", "traktor", "troll"],
@@ -332,15 +393,19 @@ export function currentExercise(ms: number): CurrentExercise {
 }
 
 export function levelForDay(day: number): Level {
+  if (day <= 20) return 0;
   if (day <= 50) return 1;
   if (day <= 70) return 2;
   return 3;
 }
 
-/** Bytter til den enkle varianten så lenge dagen er før øvelsens minDay. */
+/** Bytter til enklere varianter så lenge dagen er før øvelsens minDay. */
 export function exerciseForDay(ex: Exercise, day: number): Exercise {
-  if (ex.minDay !== undefined && day < ex.minDay && ex.early) return ex.early;
-  return ex;
+  let cur = ex;
+  while (cur.minDay !== undefined && day < cur.minDay && cur.early) {
+    cur = cur.early;
+  }
+  return cur;
 }
 
 /** Roterer ordsettet slik at samme dag i løpet ikke gir identisk rekkefølge. */
