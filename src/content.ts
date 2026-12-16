@@ -35,9 +35,45 @@ export type Exercise = {
   audio?: string;
   words?: Record<Level, string[]>;
   slow?: boolean;
+  /** Øvelsen vises først fra og med denne dagen. */
+  minDay?: number;
+  /** Enklere øvelse som brukes i samme tidsluke før minDay. */
+  early?: Exercise;
 };
 
 const W = (w: string[]) => ({ 1: w, 2: w, 3: w } as Record<Level, string[]>);
+
+// Enkle varianter for de tre siste lukene fram til dag 50: r i forlyd og
+// trill i stavelser, uten r i utlyd eller r+s.
+const EARLY_R_FORST: Exercise = {
+  id: "r-forst",
+  block: 3,
+  seconds: 10,
+  title: "R først",
+  instruction: "Si ordet etter meg, tre ganger!",
+  emoji: "🚗",
+  words: W(["ro", "ris", "rive", "rygg", "ratt", "rull"]),
+};
+
+const EARLY_R_VOKAL: Exercise = {
+  id: "r-vokal",
+  block: 3,
+  seconds: 10,
+  title: "R + vokal",
+  instruction: "Si ra, re, ri, ro, ru — tre ganger!",
+  emoji: "🎈",
+  words: W(["ra", "re", "ri", "ro", "ru"]),
+};
+
+const EARLY_MINE_ORD: Exercise = {
+  id: "mine-ord-enkel",
+  block: 3,
+  seconds: 10,
+  title: "Mine ord",
+  instruction: "Be en voksen si ordet. Si etter, tre ganger!",
+  emoji: "⭐",
+  words: W(["ro", "ris", "rull"]),
+};
 
 export const EXERCISES: Exercise[] = [
   // Blokk 1 — taleforberedelse, 8 × 15 s
@@ -226,7 +262,13 @@ export const EXERCISES: Exercise[] = [
     title: "R til slutt",
     instruction: "Si ordet etter meg, tre ganger!",
     emoji: "👨",
-    words: W(["far", "mor", "bær", "hår", "dør", "sur"]),
+    minDay: 51,
+    early: EARLY_R_FORST,
+    words: {
+      1: ["ro", "ris", "rive", "rygg", "ratt", "rull"],
+      2: ["far", "mor", "bær", "hår", "dør", "sur"],
+      3: ["far", "mor", "bær", "hår", "dør", "sur"],
+    },
   },
   {
     id: "r-s",
@@ -235,7 +277,13 @@ export const EXERCISES: Exercise[] = [
     title: "R + S",
     instruction: "Si ordet sakte og tydelig, tre ganger!",
     emoji: "🎂",
-    words: W(["bursdag", "børste", "fersken", "kirsebær", "marsipan", "kors"]),
+    minDay: 51,
+    early: EARLY_R_VOKAL,
+    words: {
+      1: ["ra", "re", "ri", "ro", "ru"],
+      2: ["bursdag", "børste", "fersken", "kirsebær", "marsipan", "kors"],
+      3: ["bursdag", "børste", "fersken", "kirsebær", "marsipan", "kors"],
+    },
     slow: true,
   },
   {
@@ -245,7 +293,13 @@ export const EXERCISES: Exercise[] = [
     title: "Mine ord",
     instruction: "Be en voksen si ordet. Si etter, tre ganger!",
     emoji: "⭐",
-    words: W(["rose", "traktor", "troll"]),
+    minDay: 51,
+    early: EARLY_MINE_ORD,
+    words: {
+      1: ["ro", "ris", "rull"],
+      2: ["rose", "traktor", "troll"],
+      3: ["rose", "traktor", "troll"],
+    },
   },
 ];
 
@@ -278,9 +332,15 @@ export function currentExercise(ms: number): CurrentExercise {
 }
 
 export function levelForDay(day: number): Level {
-  if (day <= 30) return 1;
+  if (day <= 50) return 1;
   if (day <= 70) return 2;
   return 3;
+}
+
+/** Bytter til den enkle varianten så lenge dagen er før øvelsens minDay. */
+export function exerciseForDay(ex: Exercise, day: number): Exercise {
+  if (ex.minDay !== undefined && day < ex.minDay && ex.early) return ex.early;
+  return ex;
 }
 
 /** Roterer ordsettet slik at samme dag i løpet ikke gir identisk rekkefølge. */

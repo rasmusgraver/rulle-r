@@ -5,6 +5,7 @@ import {
   BLOCK3,
   TOTAL_SECONDS,
   currentExercise,
+  exerciseForDay,
   levelForDay,
   wordsForDay,
 } from "./content";
@@ -49,9 +50,10 @@ export function Session({
 
   const cur = useMemo(() => currentExercise(ms), [ms]);
   const level = levelForDay(day);
+  const ex = useMemo(() => exerciseForDay(cur.ex, day), [cur, day]);
   const words = useMemo(
-    () => (cur.block === 3 ? wordsForDay(cur.ex, day, level) : []),
-    [cur, day, level],
+    () => (cur.block === 3 ? wordsForDay(ex, day, level) : []),
+    [cur.block, ex, day, level],
   );
   const wordIndex = cur.block === 3 ? wordIndexFor(ms, words.length) : 0;
 
@@ -141,10 +143,10 @@ export function Session({
 
   // Modell-lyd når øvelsen skifter.
   useEffect(() => {
-    const clip = cur.ex.audio;
+    const clip = ex.audio;
     if (!clip || clip === lastAudio.current) return;
     playClip(clip);
-  }, [cur.ex.audio, playClip]);
+  }, [ex.audio, playClip]);
 
   const saveProgress = () => {
     commitNow();
@@ -200,10 +202,10 @@ export function Session({
 
       <div className={`exercise block-${cur.block}`}>
         <div className="ex-emoji" aria-hidden>
-          {cur.ex.emoji}
+          {ex.emoji}
         </div>
-        <h2>{cur.ex.title}</h2>
-        <p className="instruction">{cur.ex.instruction}</p>
+        <h2>{ex.title}</h2>
+        <p className="instruction">{ex.instruction}</p>
 
         {cur.block === 3 && words.length > 0 && (
           <div className="words">
@@ -218,12 +220,12 @@ export function Session({
           </div>
         )}
 
-        {cur.ex.audio && !missing.includes(cur.ex.audio) && (
-          <button className="model-btn" onClick={() => playClip(cur.ex.audio!)}>
+        {ex.audio && !missing.includes(ex.audio) && (
+          <button className="model-btn" onClick={() => playClip(ex.audio!)}>
             {playing ? "🔊 Hør igjen" : "🔊 Hør modellen"}
           </button>
         )}
-        {cur.ex.audio && missing.includes(cur.ex.audio) && (
+        {ex.audio && missing.includes(ex.audio) && (
           <p className="muted">Modell-lyden er ikke lagt inn ennå.</p>
         )}
       </div>
