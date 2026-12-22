@@ -404,8 +404,12 @@ export function Road({
                 role="img"
                 aria-label={item.name}
               >
-                <circle r="17" fill="#fffdf7" stroke="#f7a83b" strokeWidth="2.5" />
-                <text textAnchor="middle" dominantBaseline="central" fontSize="20">
+                <text
+                  className="gift-emoji"
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fontSize="44"
+                >
                   {item.emoji}
                 </text>
               </g>

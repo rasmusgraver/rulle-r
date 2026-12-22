@@ -377,6 +377,11 @@ h2 {
   animation: gift-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
   transform-origin: center;
   transform-box: fill-box;
+  pointer-events: none;
+}
+
+.gift-emoji {
+  filter: drop-shadow(0 3px 3px rgba(47, 58, 44, 0.25));
 }
 
 @keyframes gift-pop {
