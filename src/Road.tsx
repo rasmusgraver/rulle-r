@@ -19,7 +19,7 @@ function buildPoints(): Pt[] {
   for (let i = 0; i <= N; i++) {
     const t = i / N;
     const y = H - 34 - t * (H - 34 - TOP_Y);
-    const x = W / 2 + Math.sin(t * Math.PI * 2 * 5.5) * (W * 0.27);
+    const x = W / 2 + Math.sin(t * Math.PI * 2 * 5.5) * (W * 0.21);
     pts.push({ x, y });
   }
   return pts;
@@ -110,13 +110,18 @@ export function Road({
       const dy = q.y - p.y;
       const d = Math.hypot(dx, dy) || 1;
       const side = i % 2 === 0 ? 1 : -1;
-      const off = 64 * side;
+      const off = 84 * side;
       const x = p.x + (-dy / d) * off;
       const y = p.y + (dx / d) * off;
       return { ...g, x: Math.min(W - 34, Math.max(34, x)), y: Math.min(H - 34, Math.max(34, y)) };
     });
 
-    return { pathD, markers, decor, gifts: giftMarkers };
+    // Hold trær og steiner unna gaver og ting så de ikke kolliderer visuelt.
+    const clearDecor = decor.filter((d) =>
+      giftMarkers.every((g) => Math.hypot(d.x - g.x, d.y - g.y) > 58),
+    );
+
+    return { pathD, markers, decor: clearDecor, gifts: giftMarkers };
   }, [days]);
 
   const [burst, setBurst] = useState<{ giftId: string; x: number; y: number } | null>(null);
