@@ -1,6 +1,6 @@
 import Dexie, { type Table } from "dexie";
 import { DEFAULT_ANIMAL } from "./content";
-import { todayISO } from "./logic";
+import { starsForCompleted, todayISO } from "./logic";
 
 export type ActiveSession = {
   day: number;
@@ -11,10 +11,14 @@ export type ActiveSession = {
 
 export type AppState = {
   id: "app";
-  schemaVersion: 1;
+  schemaVersion: 2;
   installDate: string;
   selectedAnimal: string;
   completed: Record<number, string>;
+  /** Stjerner til gode. Tjente stjerner er permanente, brukes på gaver. */
+  stars: number;
+  /** Gave-id -> id på tingen som kom ut av pakken. */
+  openedGifts: Record<string, string>;
   session: ActiveSession | null;
   lastSeen: string;
 };
@@ -34,10 +38,12 @@ export function freshState(now = new Date()): AppState {
   const today = todayISO(now);
   return {
     id: "app",
-    schemaVersion: 1,
+    schemaVersion: 2,
     installDate: today,
     selectedAnimal: DEFAULT_ANIMAL,
     completed: {},
+    stars: 0,
+    openedGifts: {},
     session: null,
     lastSeen: today,
   };
@@ -45,7 +51,21 @@ export function freshState(now = new Date()): AppState {
 
 export async function loadState(): Promise<AppState> {
   const existing = await db.state.get("app");
-  if (existing) return existing;
+  if (existing) {
+    if (existing.schemaVersion === 2 && typeof existing.stars === "number" && existing.openedGifts) {
+      return existing;
+    }
+    // Oppgradering fra v1: stjerner fantes bare i økta og ble nullstilt.
+    // Fullførte dager får stjernene sine etterpå; ingen gaver er åpnet ennå.
+    const migrated: AppState = {
+      ...existing,
+      schemaVersion: 2,
+      stars: existing.stars ?? starsForCompleted(existing.completed),
+      openedGifts: existing.openedGifts ?? {},
+    };
+    await db.state.put(migrated);
+    return migrated;
+  }
   const created = freshState();
   await db.state.put(created);
   return created;

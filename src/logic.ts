@@ -85,3 +85,30 @@ export function wordIndexFor(ms: number, count: number): number {
   if (count <= 0) return 0;
   return Math.floor(Math.max(0, ms) / WORD_STEP_MS) % count;
 }
+
+/** Stjerner per fullført økt (én per skjerm i økta). */
+export const STARS_PER_DAY = 22;
+
+/** Stjerner en eldre lagring har tjent seg opp: én økt = alle skjermene. */
+export function starsForCompleted(completed: Record<number, string>): number {
+  return completedCount(completed) * STARS_PER_DAY;
+}
+
+export function canOpenGift(stars: number, cost: number): boolean {
+  return stars >= cost;
+}
+
+/**
+ * Velger en ting til en åpnet gave. Ting som ikke er delt ut før går foran;
+ * er hele lista brukt, går den rundt igjen. r er et tall i [0, 1).
+ */
+export function pickGiftItem<T extends { id: string }>(
+  items: readonly T[],
+  usedIds: readonly string[],
+  r: number,
+): T {
+  const unused = items.filter((i) => !usedIds.includes(i.id));
+  const pool = unused.length > 0 ? unused : items;
+  const x = Number.isFinite(r) ? Math.min(0.999999, Math.max(0, r)) : 0;
+  return pool[Math.floor(x * pool.length)];
+}

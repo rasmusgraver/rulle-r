@@ -110,3 +110,17 @@ test("wordsForDay gir tom liste når øvelsen mangler ord", () => {
   const noWords = EXERCISES.find((e) => !e.words)!;
   assert.deepEqual(wordsForDay(noWords, 1, 1), []);
 });
+
+test("gavene ligger langs veien med 20 og 30 stjerner", async () => {
+  const { GIFTS, GIFT_ITEMS } = await import("../src/content.ts");
+  assert.equal(GIFTS.length, 30);
+  for (let i = 1; i < GIFTS.length; i++) {
+    assert.ok(GIFTS[i].day > GIFTS[i - 1].day);
+  }
+  assert.equal(GIFTS[0].day, 3);
+  assert.equal(GIFTS[GIFTS.length - 1].day, 90);
+  assert.ok(GIFTS.every((g) => g.day >= 2 && g.day <= 99));
+  assert.ok(GIFTS.every((g) => g.cost === 20 || g.cost === 30));
+  assert.equal(new Set(GIFT_ITEMS.map((i) => i.id)).size, GIFT_ITEMS.length);
+  assert.ok(GIFT_ITEMS.length >= 12);
+});

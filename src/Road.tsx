@@ -1,5 +1,7 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { GIFTS, GIFT_ITEMS, type Gift, type GiftItem } from "./content";
 import type { DayInfo } from "./logic";
+import { playGiftOpen } from "./sound";
 
 const W = 390;
 const ZONES = 10;
@@ -60,12 +62,20 @@ export function Road({
   days,
   onPick,
   selectedAnimalId,
+  stars,
+  openedGifts,
+  onOpenGift,
+  onGiftDenied,
 }: {
   days: DayInfo[];
   onPick: (day: number) => void;
   selectedAnimalId: string;
+  stars: number;
+  openedGifts: Record<string, string>;
+  onOpenGift: (gift: Gift) => GiftItem | null;
+  onGiftDenied: (cost: number) => void;
 }) {
-  const { pathD, markers, decor } = useMemo(() => {
+  const { pathD, markers, decor, gifts } = useMemo(() => {
     const pts = buildPoints();
     const acc = cumulative(pts);
     const total = acc[acc.length - 1];
@@ -91,8 +101,51 @@ export function Road({
       });
     }
 
-    return { pathD, markers, decor };
+    // Gaver mellom dagmarkørene, vekselvis på hver side av veien.
+    const giftMarkers = GIFTS.map((g, i) => {
+      const len = (total * (g.day - 1.5)) / 99;
+      const p = pointAt(pts, acc, len);
+      const q = pointAt(pts, acc, Math.min(total, len + 10));
+      const dx = q.x - p.x;
+      const dy = q.y - p.y;
+      const d = Math.hypot(dx, dy) || 1;
+      const side = i % 2 === 0 ? 1 : -1;
+      const off = 47 * side;
+      const x = p.x + (-dy / d) * off;
+      const y = p.y + (dx / d) * off;
+      return { ...g, x: Math.min(W - 30, Math.max(30, x)), y: Math.min(H - 30, Math.max(30, y)) };
+    });
+
+    return { pathD, markers, decor, gifts: giftMarkers };
   }, [days]);
+
+  const [burst, setBurst] = useState<{ giftId: string; x: number; y: number } | null>(null);
+  const [shakeId, setShakeId] = useState<string | null>(null);
+  const burstTimer = useRef<number | null>(null);
+  const shakeTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (burstTimer.current) window.clearTimeout(burstTimer.current);
+      if (shakeTimer.current) window.clearTimeout(shakeTimer.current);
+    };
+  }, []);
+
+  const openGift = (g: Gift & { x: number; y: number }) => {
+    if (openedGifts[g.id] || burst?.giftId === g.id) return;
+    const item = onOpenGift({ id: g.id, day: g.day, cost: g.cost });
+    if (!item) {
+      if (shakeTimer.current) window.clearTimeout(shakeTimer.current);
+      setShakeId(g.id);
+      shakeTimer.current = window.setTimeout(() => setShakeId(null), 450);
+      onGiftDenied(g.cost);
+      return;
+    }
+    playGiftOpen();
+    if (burstTimer.current) window.clearTimeout(burstTimer.current);
+    setBurst({ giftId: g.id, x: g.x, y: g.y });
+    burstTimer.current = window.setTimeout(() => setBurst(null), 700);
+  };
 
   // Dyrets plass: dagens dag hvis den er åpen, ellers sist fullførte dag.
   // Uten dette forsvant følgevennen så snart dagens økt var fullført.
@@ -291,6 +344,121 @@ export function Road({
                   {m.day}
                 </text>
               )}
+            </g>
+          );
+        })}
+
+        {gifts.map((g) => {
+          const itemId = openedGifts[g.id];
+          const item = itemId ? GIFT_ITEMS.find((i) => i.id === itemId) : undefined;
+          if (burst?.giftId === g.id) {
+            return (
+              <g
+                key={g.id}
+                transform={`translate(${g.x} ${g.y})`}
+                className="gift-burst"
+                aria-hidden
+              >
+                <circle className="puff" r="10" cy="2" fill="#fff" stroke="#e6e0d2" strokeWidth="2" />
+                <circle className="puff" r="8" cx="-11" cy="-4" fill="#fff" stroke="#e6e0d2" strokeWidth="2" />
+                <circle className="puff" r="8" cx="11" cy="-3" fill="#fff" stroke="#e6e0d2" strokeWidth="2" />
+                <circle className="puff" r="7" cx="2" cy="-13" fill="#fff" stroke="#e6e0d2" strokeWidth="2" />
+                <text
+                  className="spark"
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fontSize="18"
+                  y="-27"
+                >
+                  ✨
+                </text>
+                <text
+                  className="spark"
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fontSize="14"
+                  x="-23"
+                  y="-12"
+                >
+                  ✨
+                </text>
+                <text
+                  className="spark"
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fontSize="14"
+                  x="23"
+                  y="-8"
+                >
+                  ✨
+                </text>
+              </g>
+            );
+          }
+          if (item) {
+            return (
+              <g
+                key={g.id}
+                transform={`translate(${g.x} ${g.y})`}
+                className="gift-item"
+                role="img"
+                aria-label={item.name}
+              >
+                <circle r="17" fill="#fffdf7" stroke="#f7a83b" strokeWidth="2.5" />
+                <text textAnchor="middle" dominantBaseline="central" fontSize="20">
+                  {item.emoji}
+                </text>
+              </g>
+            );
+          }
+          const affordable = stars >= g.cost;
+          return (
+            <g
+              key={g.id}
+              transform={`translate(${g.x} ${g.y})`}
+              className={`gift${affordable ? "" : " cant"}${shakeId === g.id ? " shake" : ""}`}
+              onClick={() => openGift(g)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  openGift(g);
+                }
+              }}
+              tabIndex={0}
+              role="button"
+              aria-label={`Gave for ${g.cost} stjerner`}
+            >
+              <circle r="27" fill="transparent" />
+              <ellipse cx="0" cy="13" rx="15" ry="4" fill="#4f6b3a" opacity="0.18" />
+              <g className="gift-box">
+                <rect x="-13" y="-8" width="26" height="21" rx="4" fill="#f28ba5" />
+                <rect x="-14.5" y="-11.5" width="29" height="7" rx="3" fill="#e4768f" />
+                <rect x="-3.5" y="-11.5" width="7" height="24.5" fill="#ffd36a" />
+                <path d="M0 -11 C-9 -22 -15 -12 -6 -10 Z" fill="#ffd36a" />
+                <path d="M0 -11 C9 -22 15 -12 6 -10 Z" fill="#ffd36a" />
+                <circle cx="0" cy="-11" r="2.6" fill="#f7a83b" />
+              </g>
+              <g transform="translate(0 25)">
+                <rect
+                  x="-19"
+                  y="-8"
+                  width="38"
+                  height="16"
+                  rx="8"
+                  fill="#fffdf7"
+                  stroke="#f7a83b"
+                  strokeWidth="1.5"
+                />
+                <text
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fontSize="10"
+                  fontWeight="800"
+                  fill="#a86b00"
+                >
+                  <tspan fill="#f7a83b">★</tspan> {g.cost}
+                </text>
+              </g>
             </g>
           );
         })}

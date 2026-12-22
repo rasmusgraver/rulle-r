@@ -86,3 +86,28 @@ test("ordøvelsene bytter ord hvert femte sekund", () => {
   assert.equal(wordIndexFor(15000, 3), 0);
   assert.equal(wordIndexFor(5000, 0), 0);
 });
+
+test("stjerner: én per skjerm og 22 per fullført økt", async () => {
+  const { STARS_PER_DAY, starsForCompleted } = await import("../src/logic.ts");
+  const { BLOCK1, BLOCK2, BLOCK3 } = await import("../src/content.ts");
+  assert.equal(BLOCK1.length + BLOCK2.length + BLOCK3.length, STARS_PER_DAY);
+  assert.equal(starsForCompleted({}), 0);
+  assert.equal(starsForCompleted({ 1: "x", 2: "y" }), 44);
+});
+
+test("gavevalg: ubrukte ting først, så runde rundt igjen", async () => {
+  const { pickGiftItem } = await import("../src/logic.ts");
+  const items = [{ id: "a" }, { id: "b" }, { id: "c" }];
+  assert.equal(pickGiftItem(items, [], 0).id, "a");
+  assert.equal(pickGiftItem(items, ["a"], 0).id, "b");
+  assert.equal(pickGiftItem(items, ["a", "b"], 0.99).id, "c");
+  assert.equal(pickGiftItem(items, ["a", "b", "c"], 0).id, "a");
+  assert.equal(pickGiftItem(items, [], Number.NaN).id, "a");
+});
+
+test("gave kan bare åpnes med nok stjerner", async () => {
+  const { canOpenGift } = await import("../src/logic.ts");
+  assert.equal(canOpenGift(19, 20), false);
+  assert.equal(canOpenGift(20, 20), true);
+  assert.equal(canOpenGift(29, 30), false);
+});

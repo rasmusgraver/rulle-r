@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./styles.css";
-import { ANIMALS, type Animal } from "./content";
+import { ANIMALS, GIFT_ITEMS, type Animal, type Gift, type GiftItem } from "./content";
 import { loadStateSafe, resetState, saveStateSafe, type AppState } from "./db";
 import {
   completedCount,
@@ -10,6 +10,7 @@ import {
   moneyFor,
   NOK_PER_DAY,
   outstandingDays,
+  pickGiftItem,
   todayISO,
 } from "./logic";
 import { Road } from "./Road";
@@ -102,7 +103,25 @@ export default function App() {
   const onProgress = (ms: number, attempts: number) => {
     const s = stateRef.current;
     if (!s?.session) return;
-    persist({ ...s, session: { ...s.session, activeMs: ms, attempts } });
+    const gained = Math.max(0, attempts - s.session.attempts);
+    persist({
+      ...s,
+      stars: s.stars + gained,
+      session: { ...s.session, activeMs: ms, attempts },
+    });
+  };
+
+  const openGift = (gift: Gift): GiftItem | null => {
+    const s = stateRef.current;
+    if (!s) return null;
+    if (s.openedGifts[gift.id] || s.stars < gift.cost) return null;
+    const item = pickGiftItem(GIFT_ITEMS, Object.values(s.openedGifts), Math.random());
+    persist({
+      ...s,
+      stars: s.stars - gift.cost,
+      openedGifts: { ...s.openedGifts, [gift.id]: item.id },
+    });
+    return item;
   };
 
   const onComplete = () => {
@@ -267,6 +286,7 @@ export default function App() {
           <div className="money-card">
             <div className="money-big">+{NOK_PER_DAY} kr</div>
             <div>Du har tjent {money} kr totalt</div>
+            <div className="star-total">⭐ {state.stars} stjerner</div>
           </div>
           <div className="done-animal" aria-hidden>
             <AnimalPic a={animal} size={96} />
@@ -358,12 +378,25 @@ export default function App() {
           </span>
           <span className="brand-title">RulleR</span>
         </div>
-        <div className="money-pill" aria-label={`Tjent ${money} kroner`}>
-          <span aria-hidden>🪙</span> {money} kr
+        <div className="pills">
+          <div className="star-pill" aria-label={`${state.stars} stjerner`}>
+            <span aria-hidden>⭐</span> {state.stars}
+          </div>
+          <div className="money-pill" aria-label={`Tjent ${money} kroner`}>
+            <span aria-hidden>🪙</span> {money} kr
+          </div>
         </div>
       </header>
 
-      <Road days={days} onPick={startDay} selectedAnimalId={animal.id} />
+      <Road
+        days={days}
+        onPick={startDay}
+        selectedAnimalId={animal.id}
+        stars={state.stars}
+        openedGifts={state.openedGifts}
+        onOpenGift={openGift}
+        onGiftDenied={(cost) => setToast(`Du trenger ${cost} stjerner — tren litt mer!`)}
+      />
 
       <div className="fab-row">
         <button className="jump" onClick={jumpToMe}>

@@ -415,3 +415,34 @@ export function wordsForDay(ex: Exercise, day: number, level: Level): string[] {
   const shift = day % list.length;
   return [...list.slice(shift), ...list.slice(0, shift)];
 }
+
+export type GiftItem = { id: string; emoji: string; name: string };
+
+/** Tingene som kan komme ut av en åpnet gave. */
+export const GIFT_ITEMS: GiftItem[] = [
+  { id: "bil", emoji: "🚗", name: "Bil" },
+  { id: "sykkel", emoji: "🚲", name: "Sykkel" },
+  { id: "palme", emoji: "🌴", name: "Palme" },
+  { id: "iskrem", emoji: "🍦", name: "Iskrem" },
+  { id: "ball", emoji: "⚽", name: "Ball" },
+  { id: "drage", emoji: "🪁", name: "Drage" },
+  { id: "ballong", emoji: "🎈", name: "Ballong" },
+  { id: "bamse", emoji: "🧸", name: "Bamse" },
+  { id: "rakett", emoji: "🚀", name: "Rakett" },
+  { id: "seilbat", emoji: "⛵", name: "Seilbåt" },
+  { id: "gitar", emoji: "🎸", name: "Gitar" },
+  { id: "dinosaur", emoji: "🦖", name: "Dinosaur" },
+  { id: "pizza", emoji: "🍕", name: "Pizza" },
+  { id: "regnbue", emoji: "🌈", name: "Regnbue" },
+  { id: "skilpadde", emoji: "🐢", name: "Skilpadde" },
+  { id: "kake", emoji: "🎂", name: "Kake" },
+];
+
+export type Gift = { id: string; day: number; cost: number };
+
+/** Gaver langs veien: hver tredje dag, 20 og 30 stjerner om hverandre. */
+export const GIFTS: Gift[] = Array.from({ length: 30 }, (_, i) => ({
+  id: `g${i + 1}`,
+  day: 3 + i * 3,
+  cost: i % 2 === 0 ? 20 : 30,
+}));
