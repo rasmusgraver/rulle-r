@@ -110,10 +110,10 @@ export function Road({
       const dy = q.y - p.y;
       const d = Math.hypot(dx, dy) || 1;
       const side = i % 2 === 0 ? 1 : -1;
-      const off = 47 * side;
+      const off = 64 * side;
       const x = p.x + (-dy / d) * off;
       const y = p.y + (dx / d) * off;
-      return { ...g, x: Math.min(W - 30, Math.max(30, x)), y: Math.min(H - 30, Math.max(30, y)) };
+      return { ...g, x: Math.min(W - 34, Math.max(34, x)), y: Math.min(H - 34, Math.max(34, y)) };
     });
 
     return { pathD, markers, decor, gifts: giftMarkers };
@@ -408,7 +408,7 @@ export function Road({
                   className="gift-emoji"
                   textAnchor="middle"
                   dominantBaseline="central"
-                  fontSize="44"
+                  fontSize="58"
                 >
                   {item.emoji}
                 </text>
