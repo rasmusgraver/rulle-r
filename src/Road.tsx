@@ -254,24 +254,6 @@ export function Road({
           opacity="0.9"
         />
 
-        {here && (
-          <g
-            className="animal-here"
-            transform={`translate(${Math.min(W - 36, Math.max(36, here.x))} ${here.y - 54})`}
-          >
-            <circle r="30" fill="#ffffff" stroke="#f7a83b" strokeWidth="3" />
-            <image
-              href={`${import.meta.env.BASE_URL}animals/${selectedAnimalId}.webp`}
-              x="-27"
-              y="-27"
-              width="54"
-              height="54"
-              preserveAspectRatio="xMidYMid slice"
-              clipPath="url(#animalClip)"
-            />
-          </g>
-        )}
-
         {goal && (
           <g className="goal">
             <circle
@@ -471,6 +453,24 @@ export function Road({
             </g>
           );
         })}
+
+        {here && (
+          <g
+            className="animal-here"
+            transform={`translate(${Math.min(W - 36, Math.max(36, here.x))} ${here.y - 54})`}
+          >
+            <circle r="30" fill="#ffffff" stroke="#f7a83b" strokeWidth="3" />
+            <image
+              href={`${import.meta.env.BASE_URL}animals/${selectedAnimalId}.webp`}
+              x="-27"
+              y="-27"
+              width="54"
+              height="54"
+              preserveAspectRatio="xMidYMid slice"
+              clipPath="url(#animalClip)"
+            />
+          </g>
+        )}
       </svg>
       <div className="road-spacer" />
     </div>
