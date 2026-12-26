@@ -13,16 +13,16 @@ const GOAL_H = 201;
 
 // Én farge per 10-dagerssone, nedenfra og opp.
 const ZONE_COLORS = [
-  { main: "#e05252", edge: "#b53a3a" }, // 0–10 rød
-  { main: "#f08a3c", edge: "#c2651c" }, // 10–20 oransje
-  { main: "#f2cc3a", edge: "#c9a015" }, // 20–30 gul
-  { main: "#a8dc6e", edge: "#7cb544" }, // 30–40 lysegrønn
-  { main: "#4fb857", edge: "#2f8d37" }, // 40–50 grønn
-  { main: "#3ec9c2", edge: "#1d9d97" }, // 50–60 turkis
-  { main: "#4a93e8", edge: "#2b6fc0" }, // 60–70 blå
-  { main: "#a56fd6", edge: "#7b48ab" }, // 70–80 lilla
-  { main: "#7a5cf0", edge: "#573bc4" }, // 80–90 fiolett
-  { main: "#f58fb2", edge: "#d1638a" }, // 90–100 rosa
+  { main: "#e05252", edge: "#b53a3a", ink: "#ffffff" }, // 0–10 rød
+  { main: "#f08a3c", edge: "#c2651c", ink: "#5b2c00" }, // 10–20 oransje
+  { main: "#f2cc3a", edge: "#c9a015", ink: "#6b4a00" }, // 20–30 gul
+  { main: "#a8dc6e", edge: "#7cb544", ink: "#2f4a12" }, // 30–40 lysegrønn
+  { main: "#4fb857", edge: "#2f8d37", ink: "#0e3a14" }, // 40–50 grønn
+  { main: "#3ec9c2", edge: "#1d9d97", ink: "#084743" }, // 50–60 turkis
+  { main: "#4a93e8", edge: "#2b6fc0", ink: "#ffffff" }, // 60–70 blå
+  { main: "#a56fd6", edge: "#7b48ab", ink: "#ffffff" }, // 70–80 lilla
+  { main: "#7a5cf0", edge: "#573bc4", ink: "#ffffff" }, // 80–90 fiolett
+  { main: "#f58fb2", edge: "#d1638a", ink: "#6a1f39" }, // 90–100 rosa
 ];
 
 type Pt = { x: number; y: number };
@@ -332,20 +332,21 @@ export function Road({
           const isAvailable = m.status === "available";
           const isCompleted = m.status === "completed";
           const isFinish = m.day === 100;
+          const zone = ZONE_COLORS[Math.min(9, Math.floor((m.day - 1) / 10))];
           const fill = isFinish
             ? "url(#goldGrad)"
             : isCompleted
               ? "#65b64a"
               : isAvailable
                 ? "#ffd36a"
-                : "#d8d8d8";
+                : zone.main;
           const stroke = isFinish
             ? "#c99700"
             : isCompleted
               ? "#4e9638"
               : isAvailable
                 ? "#f7a83b"
-                : "#bfbfbf";
+                : zone.edge;
           const label = isCompleted ? `Dag ${m.day}, fullført` : `Dag ${m.day}`;
           return (
             <g
@@ -387,7 +388,7 @@ export function Road({
                   dominantBaseline="central"
                   fontSize={isAvailable ? 15 : 12}
                   fontWeight="700"
-                  fill={isFinish ? "#7a4b00" : isAvailable ? "#7a4b00" : "#8a8a8a"}
+                  fill={isFinish || isAvailable ? "#7a4b00" : zone.ink}
                 >
                   {m.day}
                 </text>
