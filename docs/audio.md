@@ -6,8 +6,8 @@ Appen spiller en lydfil når en øvelse med `audio`-felt aktiveres. Filene ligge
 | --- | --- | --- |
 | Motorsykkelen | `brrr.m4a` | lepperulle «brrrrrrr» |
 | Traktoren | `prrr.m4a` | leppe-tunge «prrrrrrr» |
-| Drrr-traktoren | `drrr.m4a` | stemt trille «drrrrrrr» |
 | T-da-rekken | `tda.m4a` | «t-da, t-da, t-da» |
+| T-di-tdo | `tdi.m4a` | «t-di, t-di, t-do, t-do» |
 | Vokalgarasjen | `tde.m4a` | «t-de, t-de, t-de» |
 | T-dipp t-dapp | `tdipp.m4a` | «t-dipp, t-dapp, t-desko» |
 | Trollspråk-telling | `tdetti.m4a` | «t-detti, t-detti-en, t-detti-to» |
@@ -24,7 +24,7 @@ Ordøvelsene har bevisst ingen lyd: en voksen sier ordet. Skal de få modell-lyd
 
 Filene er konvertert til mono AAC i 44,1 kHz, støytrimmet og normert til −16 LUFS, slik at de spiller likt på iPhone og Android. CC BY-SA-filene krever kreditering — den står på dyrevalg-skjermen i appen og må bli stående.
 
-De fire t-remse-øvelsene (`tda`, `tde`, `tdipp`, `tdetti`) har ingen fri kilde og må spilles inn med stemme.
+De fem t-remse-øvelsene (`tda`, `tdi`, `tde`, `tdipp`, `tdetti`) har ingen fri kilde og må spilles inn med stemme.
 
 ## Opptak som mangler (t-remsene)
 

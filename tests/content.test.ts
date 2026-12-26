@@ -12,11 +12,11 @@ import {
   wordsForDay,
 } from "../src/content.ts";
 
-test("innholdsstrukturen følger opplegget: 8 + 4 + 10 øvelser = 300 s", () => {
-  assert.equal(BLOCK1.length, 8);
-  assert.equal(BLOCK2.length, 4);
+test("innholdsstrukturen følger opplegget: 7 + 5 + 10 øvelser = 300 s", () => {
+  assert.equal(BLOCK1.length, 7);
+  assert.equal(BLOCK2.length, 5);
   assert.equal(BLOCK3.length, 10);
-  assert.equal(TOTAL_SECONDS, 8 * 15 + 4 * 20 + 10 * 10);
+  assert.equal(TOTAL_SECONDS, 7 * 15 + 5 * 19 + 10 * 10);
   assert.equal(EXERCISES.length, 22);
 });
 
@@ -26,13 +26,15 @@ test("currentExercise følger blokkene på grensene", () => {
   assert.equal(first.ex.id, "tungeheisen");
   assert.equal(first.index, 0);
 
-  assert.equal(currentExercise(119_999).ex.id, "drrr");
-  const b2 = currentExercise(120_000);
+  assert.equal(currentExercise(104_999).ex.id, "klikkeknappen");
+  const b2 = currentExercise(105_000);
   assert.equal(b2.block, 2);
   assert.equal(b2.ex.id, "tda-rekken");
 
-  assert.equal(currentExercise(139_999).ex.id, "tda-rekken");
-  assert.equal(currentExercise(140_000).ex.id, "vokalgarasjen");
+  assert.equal(currentExercise(123_999).ex.id, "tda-rekken");
+  assert.equal(currentExercise(124_000).ex.id, "tdi-tdo");
+  assert.equal(currentExercise(142_999).ex.id, "tdi-tdo");
+  assert.equal(currentExercise(143_000).ex.id, "vokalgarasjen");
 
   const b3 = currentExercise(200_000);
   assert.equal(b3.block, 3);

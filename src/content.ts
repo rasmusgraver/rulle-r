@@ -176,30 +176,30 @@ export const EXERCISES: Exercise[] = [
     instruction: "Lag klikkelyd med tunga mot ganen tre ganger. Siste gang: hold tunga der oppe og pust inn gjennom nesa.",
     emoji: "🫧",
   },
-  {
-    id: "drrr",
-    block: 1,
-    seconds: 15,
-    title: "Drrr-traktoren",
-    instruction: "Si drrrrrrrr med stemme, som en traktor som kjører.",
-    emoji: "🚛",
-    audio: "drrr",
-  },
 
   // Blokk 2 — lyd og remser, 4 × 20 s
   {
     id: "tda-rekken",
     block: 2,
-    seconds: 20,
+    seconds: 19,
     title: "T-da-rekken",
     instruction: "Si t-da-t-da-t-da i ett, uten pause, med godt trykk. Så lenge du klarer!",
     emoji: "🎵",
     audio: "tda",
   },
   {
+    id: "tdi-tdo",
+    block: 2,
+    seconds: 19,
+    title: "T-di-tdo",
+    instruction: "Si t-di, t-di, t-do, t-do — samme gode trykk, så mange ganger du klarer!",
+    emoji: "🎵",
+    audio: "tdi",
+  },
+  {
     id: "vokalgarasjen",
     block: 2,
-    seconds: 20,
+    seconds: 19,
     title: "Vokalgarasjen",
     instruction: "Si t-de-t-de-t-de. Nå bytter vi vokal!",
     emoji: "🔤",
@@ -208,7 +208,7 @@ export const EXERCISES: Exercise[] = [
   {
     id: "tdipp",
     block: 2,
-    seconds: 20,
+    seconds: 19,
     title: "T-dipp t-dapp",
     instruction: "T-dipp, t-dapp, t-desko — gjenta tre ganger, fortere og fortere!",
     emoji: "🥁",
@@ -217,7 +217,7 @@ export const EXERCISES: Exercise[] = [
   {
     id: "trollsprak",
     block: 2,
-    seconds: 20,
+    seconds: 19,
     title: "Trollspråk-telling",
     instruction: "Tell på trollspråk: t-detti, t-detti-en, t-detti-to, t-detti-tre!",
     emoji: "🧌",
@@ -377,7 +377,7 @@ export type CurrentExercise = {
 };
 
 export const BLOCK1_END_MS = BLOCK1.length * 15_000;
-export const BLOCK2_END_MS = BLOCK1_END_MS + BLOCK2.length * 20_000;
+export const BLOCK2_END_MS = BLOCK1_END_MS + BLOCK2.length * 19_000;
 
 export function currentExercise(ms: number): CurrentExercise {
   if (ms < BLOCK1_END_MS) {
@@ -385,7 +385,7 @@ export function currentExercise(ms: number): CurrentExercise {
     return { ex: BLOCK1[i], index: i, block: 1, total: BLOCK1.length };
   }
   if (ms < BLOCK2_END_MS) {
-    const i = Math.min(BLOCK2.length - 1, Math.floor((ms - BLOCK1_END_MS) / 20_000));
+    const i = Math.min(BLOCK2.length - 1, Math.floor((ms - BLOCK1_END_MS) / 19_000));
     return { ex: BLOCK2[i], index: i, block: 2, total: BLOCK2.length };
   }
   const i = Math.min(BLOCK3.length - 1, Math.floor((ms - BLOCK2_END_MS) / 10_000));

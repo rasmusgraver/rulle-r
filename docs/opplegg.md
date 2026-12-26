@@ -172,11 +172,11 @@ Ordene er kuratert fra R-heftets ordmateriale (Lillestrøm) og supplert med vanl
 
 ## 5. Øvelsespool: 22 øvelser som fyller 5:00 (300 sekunder)
 
-**Struktur:** 8 taleforberedende øvelser à 15 s (2:00) → 4 lyd-/remseøvelser à 20 s (1:20) → 10 ordøvelser à 10 s (1:40). Sum: 8×15 + 4×20 + 10×10 = **120 + 80 + 100 = 300 s**. Innholdet i ordøvelsene roterer (se rotasjonsplan under).
+**Struktur:** 7 taleforberedende øvelser à 15 s (1:45) → 5 lyd-/remseøvelser à 19 s (1:35) → 10 ordøvelser à 10 s (1:40). Sum: 7×15 + 5×19 + 10×10 = **105 + 95 + 100 = 300 s**. Innholdet i ordøvelsene roterer (se rotasjonsplan under).
 
 Appen bør: gi kort stemmeinstruks (2–3 s) + visuell modell, telle produksjoner, gi positiv tilbakemelding, og vise gjenværende tid. Barnet gjentar **etter** modellen («si etter meg»). Måltall: ≥50–70 produksjoner per økt (§ 2.2).
 
-### Blokk 1 — Taleforberedelse (0:00–2:00), 8 × 15 s
+### Blokk 1 — Taleforberedelse (0:00–1:45), 7 × 15 s
 1. **«Tungeheisen»** (plassering) – 15 s. *«La tungespissen peke opp bak de øverste tennene. Opp og ned, opp og ned — fem ganger. Se i speilet!»* (R-hefte: strekk tungespissen opp bak fortennene.)
 2. **«Nesa»** (plassering) – 15 s. *«Stikk tunge-spissen opp mot nesetippen og ned igjen. Fem ganger.»* (R-hefte tungetrim.)
 3. **«Skåla»** (tungeform) – 15 s. *«Lag en skål med tunga: midten ned, kantene opp. Hold den i tre sekunder. En, to, tre!»* (R-hefte trinn 1.)
@@ -184,13 +184,13 @@ Appen bør: gi kort stemmeinstruks (2–3 s) + visuell modell, telle produksjone
 5. **«Motorsykkelen»** (luftstrøm, lepper) – 15 s. *«Blås mellom leppene så de vibrerer: brrrrrrr! Hvem kan brumme lengst?»* (R-hefte lepperulle.)
 6. **«Traktoren»** (luftstrøm, leppe-tunge) – 15 s. *«Stikk tunga litt ut mellom leppene og blås: prrrrrr! Kjenner du at det kiler?»* (R-hefte leppe-/tungerulle.)
 7. **«Klikkeknappen»** (plassering + hold) – 15 s. *«Lag klikkelyd med tunga mot ganen, tre ganger. Siste gang: hold tunga der oppe og pust inn gjennom nesa.»* (R-hefte tungeklask.)
-8. **«Drrr-traktoren»** (lyd, stemt) – 15 s. *«Si drrrrrrrr med stemme så lenge du klarer, som en traktor som kjører.»* (R-hefte: sett stemme på trillingen; også del av D-metoden.)
 
-### Blokk 2 — Lyd og remser (2:00–3:20), 4 × 20 s
-9. **«T-da-rekken»** (stavelseskjede) – 20 s. *«Si t-da-t-da-t-da i ett, uten pause, med godt trykk. Så lenge du klarer!»* (R-hefte øveremse 1B.)
-10. **«Vokalgarasjen»** (vokalrekke) – 20 s. *«Si t-de-t-de-t-de… nå bytter vi vokal!»* (Roterer t-da/t-di/t-do/t-du/t-dø/t-då fra dag til dag; R-hefte 1A.)
-11. **«T-dipp-t-dapp-t-desko»** (remse) – 20 s. *«T-dipp, t-dapp, t-desko — gjenta tre ganger fortere!»* (R-hefte remse.)
-12. **«Trollspråk-telling»** (remse, tall) – 20 s. *«Tell på trollspråk: t-detti, t-detti-en, t-detti-to, t-detti-tre!»* (R-hefte: tell 30–39.) (*Når trillen sitter:* erstattes av «tretti, tretti-en…».)
+### Blokk 2 — Lyd og remser (1:45–3:20), 5 × 19 s
+9. **«T-da-rekken»** (stavelseskjede) – 19 s. *«Si t-da-t-da-t-da i ett, uten pause, med godt trykk. Så lenge du klarer!»* (R-hefte øveremse 1B.)
+10. **«T-di-tdo»** (stavelseskjede) – 19 s. *«Si t-di, t-di, t-do, t-do — samme gode trykk, så mange ganger du klarer!»*
+11. **«Vokalgarasjen»** (vokalrekke) – 19 s. *«Si t-de-t-de-t-de… nå bytter vi vokal!»* (Roterer t-da/t-di/t-do/t-du/t-dø/t-då fra dag til dag; R-hefte 1A.)
+12. **«T-dipp-t-dapp-t-desko»** (remse) – 19 s. *«T-dipp, t-dapp, t-desko — gjenta tre ganger fortere!»* (R-hefte remse.)
+13. **«Trollspråk-telling»** (remse, tall) – 19 s. *«Tell på trollspråk: t-detti, t-detti-en, t-detti-to, t-detti-tre!»* (R-hefte: tell 30–39.) (*Når trillen sitter:* erstattes av «tretti, tretti-en…».)
 
 ### Blokk 3 — Ord (3:20–5:00), 10 × 10 s
 Alle ordøvelser: *«Si ordet etter meg, tre ganger!»* — appen viser bilde + skriver ordet. Innholdet roterer etter nivå og dagstype (§ 5.1).
@@ -214,7 +214,7 @@ Alle ordøvelser: *«Si ordet etter meg, tre ganger!»* — appen viser bilde + 
 - **Dagstype-rotering (familiens «tda-dager» vs «ord-dager» justert):** Hver økt inneholder alltid blokk 1 + blokk 2, og blokk 3 blander **2–3 konsonantforbindelsesgrupper + 1–2 posisjonsgrupper**. Ren «bare tda» eller «bare ord»-dag anbefales ikke etter at trillen er etablert (randomisert praksis); før etablering er blokkering greit.
 
 ### 5.2 Oppsummering av forsøksbelastning
-- Blokk 1: ~8–10 lyd-/plasseringsproduksjoner (øvelse 7–8 utgjør hoveddelen av taleproduksjonen).
+- Blokk 1: ~8–10 lyd-/plasseringsproduksjoner.
 - Blokk 2: ~40–60 produksjoner (t-da-kjeder, remser).
 - Blokk 3: ~30–40 ordproduksjoner (10 øvelser × 3–4 repetisjoner).
 - **Totalt: ~85–110 produksjoner per økt** — innenfor det dokumenterte området 50–100+ (§ 2.2), forutsatt at appen holder instruksjoner korte og tempoet oppe.
@@ -229,9 +229,9 @@ Alle ordøvelser: *«Si ordet etter meg, tre ganger!»* — appen viser bilde + 
 - Speil og god belysning. Alternerende «trener» (forelder/foresatt) som sier modellordet.
 
 ### Eksakt 5-minutters blokk (300 s)
-**0:00–2:00 Taleforberedelse (8 øvelser × 15 s):** 1) Tungeheisen 2) Nesa 3) Skåla 4) Skåla i taket 5) Motorsykkelen (brrrr) 6) Traktoren (prrrr) 7) Klikkeknappen 8) Drrr-traktoren.
+**0:00–1:45 Taleforberedelse (7 øvelser × 15 s):** 1) Tungeheisen 2) Nesa 3) Skåla 4) Skåla i taket 5) Motorsykkelen (brrrr) 6) Traktoren (prrrr) 7) Klikkeknappen.
 
-**2:00–3:00 Lyd og remser (4 øvelser × 15 s):** 9) T-da-rekken 10) Vokalgarasjen 11) T-dipp-t-dapp-t-desko 12) Trollspråk-telling (nivå 2+: Øveremse 3).
+**1:45–3:20 Lyd og remser (5 øvelser × 19 s):** 8) T-da-rekken 9) T-di-tdo 10) Vokalgarasjen 11) T-dipp-t-dapp-t-desko 12) Trollspråk-telling (nivå 2+: Øveremse 3).
 
 **3:20–5:00 Ord (10 øvelser × 10 s):** 13) TR-ord 14) DR-ord 15) BR-ord 16) FR-ord 17) GR-ord 18) KR-ord 19) PR-ord 20) R til slutt 21) R + S 22) Mine ord. — Innhold roterer per dag/nivå (§ 5.1).
 
