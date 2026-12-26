@@ -587,6 +587,83 @@ h2 {
   }
 }
 
+.done .done-card {
+  position: relative;
+  z-index: 2;
+}
+
+.fireworks {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.fw-burst {
+  position: absolute;
+  width: 0;
+  height: 0;
+  animation: fw-pop 2.4s ease-out infinite;
+}
+
+.fw-burst i {
+  position: absolute;
+  left: -2px;
+  top: -14px;
+  width: 4px;
+  height: 14px;
+  border-radius: 2px;
+  transform-origin: 50% 100%;
+  opacity: 0;
+  animation: fw-ray 2.4s ease-out infinite;
+}
+
+@keyframes fw-pop {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0;
+  }
+}
+
+@keyframes fw-ray {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(0) scaleY(0.3);
+  }
+  10% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.95;
+    transform: rotate(var(--a)) translateY(calc(-1 * var(--ray))) scaleY(1);
+  }
+  70% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(calc(-1 * var(--ray))) scaleY(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(calc(-1 * var(--ray))) scaleY(0.8);
+  }
+}
+
+.milestone {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #a86b00;
+}
+
 .done-card h1 {
   font-size: 34px;
   color: var(--green-dark);
@@ -845,8 +922,14 @@ button {
   .gift-item,
   .gift-burst .puff,
   .gift-burst .spark,
-  .gift.shake .gift-box {
+  .gift.shake .gift-box,
+  .fw-burst,
+  .fw-burst i {
     animation: none;
+  }
+
+  .fireworks {
+    display: none;
   }
 
   .primary {

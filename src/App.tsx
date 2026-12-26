@@ -15,8 +15,43 @@ import {
 } from "./logic";
 import { Road } from "./Road";
 import { Session } from "./Session";
+import { playFireworks } from "./sound";
 
 type Screen = "home" | "animals" | "session" | "done" | "locked";
+
+const FW_COLORS = ["#ff5d73", "#ffb347", "#ffe04d", "#7ddf64", "#4fd1c5", "#5b9cff", "#b47cff", "#ff8fc7"];
+
+function Fireworks() {
+  useEffect(() => {
+    playFireworks();
+  }, []);
+  const bursts = [
+    { x: "18%", y: "20%", d: "0s" },
+    { x: "80%", y: "16%", d: "0.55s" },
+    { x: "50%", y: "10%", d: "1.1s" },
+    { x: "28%", y: "70%", d: "1.55s" },
+    { x: "74%", y: "66%", d: "2s" },
+  ];
+  return (
+    <div className="fireworks" aria-hidden>
+      {bursts.map((b, bi) => (
+        <span key={bi} className="fw-burst" style={{ left: b.x, top: b.y, animationDelay: b.d }}>
+          {Array.from({ length: 12 }).map((_, i) => (
+            <i
+              key={i}
+              style={{
+                background: FW_COLORS[(i + bi) % FW_COLORS.length],
+                animationDelay: b.d,
+                ["--a" as string]: `${i * 30}deg`,
+                ["--ray" as string]: `${i % 2 === 0 ? 62 : 44}px`,
+              }}
+            />
+          ))}
+        </span>
+      ))}
+    </div>
+  );
+}
 
 function AnimalPic({ a, size }: { a: Animal; size: number }) {
   const [failed, setFailed] = useState(false);
@@ -275,14 +310,17 @@ export default function App() {
   }
 
   if (screen === "done" && doneDay !== null) {
+    const milestone = doneDay % 10 === 0;
     return (
       <div className="done">
+        {milestone && <Fireworks />}
         <div className="done-card">
           <div className="done-emoji" aria-hidden>
-            🎉
+            {milestone ? "🎆" : "🎉"}
           </div>
           <h1>Flott jobba!</h1>
           <p className="big">Du har fullført dag {doneDay}!</p>
+          {milestone && <p className="milestone">🎉 {doneDay} dager fullført — hurra! 🎆</p>}
           <div className="money-card">
             <div className="money-big">+{NOK_PER_DAY} kr</div>
             <div>Du har tjent {money} kr totalt</div>
