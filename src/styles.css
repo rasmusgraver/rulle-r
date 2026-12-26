@@ -138,6 +138,20 @@ h2 {
   cursor: pointer;
 }
 
+.day-marker.finish {
+  animation: gold-shine 2.2s ease-in-out infinite;
+}
+
+@keyframes gold-shine {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 2px rgba(255, 215, 0, 0.7));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 1));
+  }
+}
+
 .pulse {
   animation: pulse 1.6s ease-out infinite;
   transform-origin: center;

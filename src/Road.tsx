@@ -11,6 +11,20 @@ const TOP_Y = 228;
 const GOAL_W = 186;
 const GOAL_H = 201;
 
+// Én farge per 10-dagerssone, nedenfra og opp.
+const ZONE_COLORS = [
+  { main: "#e05252", edge: "#b53a3a" }, // 0–10 rød
+  { main: "#f08a3c", edge: "#c2651c" }, // 10–20 oransje
+  { main: "#f2cc3a", edge: "#c9a015" }, // 20–30 gul
+  { main: "#a8dc6e", edge: "#7cb544" }, // 30–40 lysegrønn
+  { main: "#4fb857", edge: "#2f8d37" }, // 40–50 grønn
+  { main: "#3ec9c2", edge: "#1d9d97" }, // 50–60 turkis
+  { main: "#4a93e8", edge: "#2b6fc0" }, // 60–70 blå
+  { main: "#a56fd6", edge: "#7b48ab" }, // 70–80 lilla
+  { main: "#7a5cf0", edge: "#573bc4" }, // 80–90 fiolett
+  { main: "#f58fb2", edge: "#d1638a" }, // 90–100 rosa
+];
+
 type Pt = { x: number; y: number };
 
 function buildPoints(): Pt[] {
@@ -75,13 +89,23 @@ export function Road({
   onOpenGift: (gift: Gift) => GiftItem | null;
   onGiftDenied: (cost: number) => void;
 }) {
-  const { pathD, markers, decor, gifts } = useMemo(() => {
+  const { pathD, zonePaths, markers, decor, gifts } = useMemo(() => {
     const pts = buildPoints();
     const acc = cumulative(pts);
     const total = acc[acc.length - 1];
     const pathD = pts
       .map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
       .join(" ");
+    // Del veien i 10 fargesoner (30 punkter per sone).
+    const zonePaths = ZONE_COLORS.map((c, z) => {
+      const slice = pts.slice(z * 30, z * 30 + 31);
+      return {
+        ...c,
+        d: slice
+          .map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
+          .join(" "),
+      };
+    });
 
     const markers = days.map((d) => {
       const p = pointAt(pts, acc, (total * (d.day - 1)) / 99);
@@ -121,7 +145,7 @@ export function Road({
       giftMarkers.every((g) => Math.hypot(d.x - g.x, d.y - g.y) > 58),
     );
 
-    return { pathD, markers, decor: clearDecor, gifts: giftMarkers };
+    return { pathD, zonePaths, markers, decor: clearDecor, gifts: giftMarkers };
   }, [days]);
 
   const [burst, setBurst] = useState<{ giftId: string; x: number; y: number } | null>(null);
@@ -192,6 +216,12 @@ export function Road({
           <clipPath id="animalClip">
             <circle cx="0" cy="0" r="27" />
           </clipPath>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#f7c948" />
+            <stop offset="40%" stopColor="#fff2a8" />
+            <stop offset="60%" stopColor="#ffd700" />
+            <stop offset="100%" stopColor="#c99700" />
+          </linearGradient>
           <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
             <feGaussianBlur stdDeviation="6" result="b" />
             <feMerge>
@@ -242,8 +272,26 @@ export function Road({
           );
         })}
 
-        <path d={pathD} fill="none" stroke="#b9a58c" strokeWidth="30" strokeLinecap="round" />
-        <path d={pathD} fill="none" stroke="#efe6d6" strokeWidth="22" strokeLinecap="round" />
+        {zonePaths.map((z, i) => (
+          <path
+            key={`edge-${i}`}
+            d={z.d}
+            fill="none"
+            stroke={z.edge}
+            strokeWidth="30"
+            strokeLinecap="round"
+          />
+        ))}
+        {zonePaths.map((z, i) => (
+          <path
+            key={`fill-${i}`}
+            d={z.d}
+            fill="none"
+            stroke={z.main}
+            strokeWidth="22"
+            strokeLinecap="round"
+          />
+        ))}
         <path
           d={pathD}
           fill="none"
@@ -283,14 +331,27 @@ export function Road({
         {markers.map((m) => {
           const isAvailable = m.status === "available";
           const isCompleted = m.status === "completed";
-          const fill = isCompleted ? "#65b64a" : isAvailable ? "#ffd36a" : "#d8d8d8";
-          const stroke = isCompleted ? "#4e9638" : isAvailable ? "#f7a83b" : "#bfbfbf";
+          const isFinish = m.day === 100;
+          const fill = isFinish
+            ? "url(#goldGrad)"
+            : isCompleted
+              ? "#65b64a"
+              : isAvailable
+                ? "#ffd36a"
+                : "#d8d8d8";
+          const stroke = isFinish
+            ? "#c99700"
+            : isCompleted
+              ? "#4e9638"
+              : isAvailable
+                ? "#f7a83b"
+                : "#bfbfbf";
           const label = isCompleted ? `Dag ${m.day}, fullført` : `Dag ${m.day}`;
           return (
             <g
               key={m.day}
               transform={`translate(${m.x} ${m.y})`}
-              className={isAvailable ? "day-marker available" : "day-marker"}
+              className={`day-marker${isAvailable ? " available" : ""}${isFinish ? " finish" : ""}`}
               onClick={isAvailable ? () => onPick(m.day) : undefined}
               onKeyDown={
                 isAvailable
@@ -305,7 +366,7 @@ export function Road({
               tabIndex={isAvailable ? 0 : undefined}
               role={isAvailable ? "button" : undefined}
               aria-label={label}
-              filter={isAvailable ? "url(#glow)" : undefined}
+              filter={isAvailable && !isFinish ? "url(#glow)" : undefined}
             >
               {isAvailable && (
                 <circle r="27" fill="none" stroke="#ffd36a" strokeWidth="4" className="pulse" />
@@ -326,7 +387,7 @@ export function Road({
                   dominantBaseline="central"
                   fontSize={isAvailable ? 15 : 12}
                   fontWeight="700"
-                  fill={isAvailable ? "#7a4b00" : "#8a8a8a"}
+                  fill={isFinish ? "#7a4b00" : isAvailable ? "#7a4b00" : "#8a8a8a"}
                 >
                   {m.day}
                 </text>
