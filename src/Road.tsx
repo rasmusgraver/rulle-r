@@ -13,16 +13,16 @@ const GOAL_H = 201;
 
 // Én farge per 10-dagerssone, nedenfra og opp.
 const ZONE_COLORS = [
-  { main: "#e05252", edge: "#b53a3a", ink: "#ffffff" }, // 0–10 rød
-  { main: "#f08a3c", edge: "#c2651c", ink: "#5b2c00" }, // 10–20 oransje
-  { main: "#f2cc3a", edge: "#c9a015", ink: "#6b4a00" }, // 20–30 gul
-  { main: "#a8dc6e", edge: "#7cb544", ink: "#2f4a12" }, // 30–40 lysegrønn
-  { main: "#4fb857", edge: "#2f8d37", ink: "#0e3a14" }, // 40–50 grønn
-  { main: "#3ec9c2", edge: "#1d9d97", ink: "#084743" }, // 50–60 turkis
-  { main: "#4a93e8", edge: "#2b6fc0", ink: "#ffffff" }, // 60–70 blå
-  { main: "#a56fd6", edge: "#7b48ab", ink: "#ffffff" }, // 70–80 lilla
-  { main: "#7a5cf0", edge: "#573bc4", ink: "#ffffff" }, // 80–90 fiolett
-  { main: "#f58fb2", edge: "#d1638a", ink: "#6a1f39" }, // 90–100 rosa
+  { main: "#e05252", soft: "#eb8f8f", edge: "#b53a3a", ink: "#7a1f1f" }, // 0–10 rød
+  { main: "#f08a3c", soft: "#f5b380", edge: "#c2651c", ink: "#5b2c00" }, // 10–20 oransje
+  { main: "#f2cc3a", soft: "#f7de7f", edge: "#c9a015", ink: "#6b4a00" }, // 20–30 gul
+  { main: "#a8dc6e", soft: "#c6e8a1", edge: "#7cb544", ink: "#2f4a12" }, // 30–40 lysegrønn
+  { main: "#4fb857", soft: "#8dd192", edge: "#2f8d37", ink: "#0e3a14" }, // 40–50 grønn
+  { main: "#3ec9c2", soft: "#82dcd7", edge: "#1d9d97", ink: "#084743" }, // 50–60 turkis
+  { main: "#4a93e8", soft: "#89b9f0", edge: "#2b6fc0", ink: "#163a66" }, // 60–70 blå
+  { main: "#a56fd6", soft: "#c4a1e4", edge: "#7b48ab", ink: "#3a1a5c" }, // 70–80 lilla
+  { main: "#7a5cf0", soft: "#a995f5", edge: "#573bc4", ink: "#2a1a66" }, // 80–90 fiolett
+  { main: "#f58fb2", soft: "#f8b6cd", edge: "#d1638a", ink: "#6a1f39" }, // 90–100 rosa
 ];
 
 type Pt = { x: number; y: number };
@@ -339,7 +339,7 @@ export function Road({
               ? "#65b64a"
               : isAvailable
                 ? "#ffd36a"
-                : zone.main;
+                : zone.soft;
           const stroke = isFinish
             ? "#c99700"
             : isCompleted
